@@ -2,7 +2,7 @@
 
 **The one file to read first.** We work only on the **Pending** list, top to bottom. When an item is done, move it to **Done** with the date and the evidence (a file or a number). Research detail lives in `README.md`, `ROADMAP.md` and `strategies/*/results.md`; this file only tracks execution.
 
-Last updated: 2 Dec 2026.
+Last updated: 2 Dec 2026 (P0 done; P1 built; P2 data downloading).
 
 ## Goal
 A daily list of **N NSE stocks** that are **technically set up and fundamentally sound**, each with:
@@ -53,15 +53,15 @@ Owner: **C** = Claude, **U** = user.
 - [x] **C:** add `research/requirements.txt` and a one-line macOS venv setup to `README.md` (2 Dec 2026; venv at `research/.venv`).
 
 ### P1. Daily paper-trading job (starts the clean, live test; no new research needed)
-- [ ] **C:** `scan/daily_job.py`:
+- [x] **C:** `scan/daily_job.py` (2 Dec 2026; paper start 1 Dec 2026; first run found 3 working orders):
   1. fetch the latest bhavcopy days;
   2. rebuild adjustments;
   3. run the scan;
   4. update a **paper ledger**: fills simulated from the next day's bars with the backtest's own rules (`backtest.run_trade`);
   5. write `scan/out/ledger.csv` and a daily report.
-- [ ] **C:** post new setups (`direction="long"`, levels in `payload`), fills and exits (`direction="exit"`) to `POST /api/signals` with `source="scanner"`.
-- [ ] **U:** create an API key for a scanner user (account menu → API keys) and give the app URL. The key goes in an env file that isn't committed.
-- [ ] **C:** schedule it (after 18:30 IST on trading days), with an agent step that checks freshness with the Bhavcopy MCP and posts a short market note (breadth, VIX) using CM-Market.
+- [x] **C:** post new setups (`direction="long"`, levels in `payload`), fills and exits (`direction="exit"`) to `POST /api/signals` with `source="scanner"`. Built; posting is inactive until `research/scan/.env` exists.
+- [ ] **U:** create an API key for a scanner user (account menu → API keys). Put it in `research/scan/.env` as two lines, `APP_URL=https://…` and `API_KEY=ik_…`. The file is git-ignored.
+- [ ] **U (approve) / C:** schedule it Mon–Fri 19:30 IST: `scan/run_daily.sh` and the launchd file `scan/com.indicator.daily-scan.plist` are ready; install needs your OK. Then **C:** an agent step that checks freshness with the Bhavcopy MCP and adds a market note (breadth, VIX) from CM-Market.
 - **Exit criterion:** 3 months of ledger. Live avgR within the backtest's confidence band → go to Phase 3. If not → back to research.
 
 ### P2. Fundamentals layer: strategy 004 (the "fundamentally sound" half of the goal)
