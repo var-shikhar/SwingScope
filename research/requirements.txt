@@ -1,0 +1,7 @@
+# Research venv (macOS/Linux): python3 -m venv research/.venv && research/.venv/bin/pip install -r research/requirements.txt
+pandas
+numpy
+duckdb
+requests
+yfinance
+pypdf

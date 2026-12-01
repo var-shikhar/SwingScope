@@ -60,7 +60,7 @@ def main() -> None:
         con.register("df", df)
         con.execute(f"CREATE OR REPLACE TABLE {name} AS SELECT * FROM df")
         con.unregister("df")
-        print(name, con.execute(f"SELECT count(*) FROM {name}").fetchone()[0], "rows")
+        print(name, con.execute(f"SELECT count(*) FROM {name}").fetchall()[0][0], "rows")
     con.close()
 
 

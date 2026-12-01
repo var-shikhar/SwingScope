@@ -19,6 +19,14 @@ The goal is to find swing-trading strategies for NSE stocks: research them first
 - Data and books stay out of git: `research/data/` and `strategy reference/` are ignored. Re-create the data with `common/fetch_yf.py`.
 
 ## Running
+macOS / Linux (no TA-Lib needed for research code):
+```
+python3 -m venv research/.venv && research/.venv/bin/pip install -r research/requirements.txt
+research/.venv/bin/python research/common/fetch_nse_bhav.py <from> <to> --workers=3   # update free NSE data
+research/.venv/bin/python research/common/fetch_nse_ref.py && research/.venv/bin/python research/common/adjust.py
+research/.venv/bin/python research/scan/swing_ready.py                                 # today's scan
+```
+Windows (original setup):
 ```
 # once: research venv with yfinance + pypdf (separate from the app's venv)
 <app>/backend/.venv/Scripts/python.exe -m venv research/.venv
@@ -36,6 +44,8 @@ research/.venv/Scripts/python.exe research/common/fetch_yf.py          # daily N
 ## Index
 | Path | What |
 |---|---|
+| **`EXECUTION.md`** | **start here: goal, path, done, pending. Work runs from its Pending list** |
+| `scan/swing_ready.py` | live scan: 002 daily rules on fresh bars (FILLED / ACTIVE / FORMING) |
 | `ROADMAP.md` | phased plan from research to deployment, with gates |
 | `DATA.md` | data sources (Yahoo daily/1h, NSE bhavcopy cash + F&O, Fyers copy), coverage, rebuild commands |
 | `notes/ytc_synthesis.md` | **start here:** all YTC sources joined up with our results, ranked rules for strategy 002 (hourly→daily) |
