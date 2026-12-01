@@ -1,0 +1,14 @@
+{
+  "old_oos_trades": 2256,
+  "new_oos_trades_before_cut": 2256,
+  "matched": 2245,
+  "only_old": 11,
+  "only_new": 11,
+  "matched_but_changed": 19,
+  "changed_all_open_at_old_cut": true,
+  "fresh_trades": 29,
+  "fresh_open": 8,
+  "fresh_avgR_cash": 1.0677188617884075,
+  "fresh_closed_avgR_cash": -0.1223906245257518,
+  "fresh_win_rate": 0.4482758620689655
+}
