@@ -44,6 +44,11 @@ The MCPs are reachable from agent sessions (Claude), not from the Python code. S
 - [x] **Live scanner for 002:** `scan/swing_ready.py` (29 Nov 2026).
 - [x] **002 re-run on data to 27 Nov 2026,** reproduced on macOS (`strategies/002_trap_pullback_wholesale/results_2026-11.md`, 29 Nov 2026).
 - [x] **NSE Bhavcopy and CM-Market MCPs checked** (2 Dec 2026): data to 1 Dec 2026; live feed working.
+- [x] **Strategy 006, candle-state RL** (11 Dec 2026, user request): tabular RL agents on YTC-style daily candle states. **DROP**: no validation region, −0.017R cash out-of-sample, p = 0.26 vs context-matched random (`strategies/006_candle_rl/results.md`). Lead: candle close location as a filter on 002, in-sample only.
+- [x] **Strategy 007, risk-managed momentum swing book** (11 Dec 2026, user: "build a strategy which works"). Best result so far: out-of-sample 10.8% CAGR / −21.9% max DD (NIFTY 11.8% / −38%; unbiased EW buy & hold 15.4% / −44%). Fails CAGR > NIFTY and p < 0.05 vs random selection, so **paper trade, not live** (`strategies/007_risk_managed_swing/results.md`; `scan/book_007.py`).
+- [x] **Benchmark bias found** (11 Dec 2026): 002's `benchmarks()` equal-weight buy & hold includes stocks that joined F&O later (future winners): 15.8% vs an honest 10.0% CAGR in 2006–18, 18.7% vs 15.4% in 2019–26. Use `ew_tradeable_start_*` from 007's `bench()` from now on.
+- [x] **Strategy 008, improvements to 007** (11 Dec 2026): 8 refinements from the literature; 2 passed in-sample and failed out-of-sample, so rejected. Robustness battery: **007 (idle cash in a liquid fund) passes every test**; next step is to paper trade it for 3 months (`strategies/008_momentum_improved/results.md`). 2019–26 has now had 7 looks.
+- [x] **Strategy 009, factor lab** (11 Dec 2026): `tug_radj` (intraday − overnight momentum + radj, in 007's risk-managed book) passes walk-forward and a 156-stock lockbox (10.4% CAGR / −21.7% DD vs NIFTY 10.0% / −38.4%; random p = 0.00; deflated Sharpe 99.95% over 11 trials). **It replaces 007 as the strategy to trade.** The lockbox is now spent (`strategies/009_factor_lab/results.md`).
 
 ## Pending (in order)
 Owner: **C** = Claude, **U** = user.
@@ -83,6 +88,7 @@ Owner: **C** = Claude, **U** = user.
 - [ ] **C:** monitoring: data freshness, a live-vs-expected report, Fyers token health.
 
 ## Decision log
+- 11 Dec 2026: 2019–26 has now had 6 looks (001, 002 ×2, 003, 006, 007). No further rule may be chosen from it; new candidates go straight from in-sample to paper trading.
 - 29 Nov 2026: backtests use free and open data only, no purchased data (user).
 - 2 Dec 2026: the NSE Bhavcopy and CM-Market MCPs join the system (user). Use them as in the Resources table.
 - 2 Dec 2026: next work is P1 and P2, in parallel (user: "yes, we can do that").
