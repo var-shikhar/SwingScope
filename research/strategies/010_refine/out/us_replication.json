@@ -1,0 +1,41 @@
+{
+ "radj weekly (base)": {
+  "cagr%": 8.505,
+  "maxdd%": -22.227,
+  "sharpe": 0.661,
+  "exposure%": 64.747,
+  "turnover_x_per_yr": 5.975
+ },
+ "random picks": {
+  "cagr_mean": 9.333,
+  "sharpe_mean": 0.825,
+  "p_cagr": 0.68,
+  "p_sharpe": 0.9
+ },
+ "H-slow: review every 4w": {
+  "cagr%": 9.602,
+  "maxdd%": -26.639,
+  "sharpe": 0.688,
+  "exposure%": 65.987,
+  "turnover_x_per_yr": 4.072
+ },
+ "H-exposure: trend only": {
+  "cagr%": 11.264,
+  "maxdd%": -30.145,
+  "sharpe": 0.677,
+  "exposure%": 77.863,
+  "turnover_x_per_yr": 6.606
+ },
+ "tug_radj weekly": {
+  "cagr%": 10.692,
+  "maxdd%": -17.2,
+  "sharpe": 0.906,
+  "exposure%": 70.55,
+  "turnover_x_per_yr": 5.674
+ },
+ "SPY buy&hold": {
+  "cagr%": 10.68,
+  "maxdd%": -51.874,
+  "sharpe": 0.613
+ }
+}

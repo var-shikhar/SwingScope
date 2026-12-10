@@ -7,7 +7,7 @@
 
 Detail lives in each `strategies/NNN_*/results.md`; execution status is in `EXECUTION.md`. Update this file at the end of every research session.
 
-Last updated: **11 Dec 2026** (strategy 010: R1, R2, and Next A attribution done).
+Last updated: **11 Dec 2026** (strategy 010: R1, R2, attribution, and US replication done).
 
 ## 1. The graph
 ```mermaid
@@ -117,6 +117,12 @@ flowchart TD
    - NIFTY above its SMA200: F&O +0.30%/week (t 3.7), U2 +0.49% (t 4.5).
    - Below: −0.14% (F&O) and +0.03% (U2).
    - That's why cash (not a hedge, R1) is right in downtrends.
+
+## 4c. US replication (Next E, done; `010_refine/out/us_replication.json`)
+- **tug_radj replicates in US large caps:** Sharpe 0.91 vs radj 0.66, max DD −17% vs −22%. SPY: Sharpe 0.61, DD −52%.
+- **Plain radj momentum does *not*:** it's worse than random picks (p = 0.90).
+- H-slow and H-exposure raised the Sharpe slightly but deepened drawdowns, so neither was adopted.
+- **Rule of thumb now:** tug_radj for institution-heavy large caps, radj for NSE mid-caps.
 
 ## 5. How to improve from here (ranked)
 0. **New hypotheses from 4b** (mechanism-led, not yet tested). They need a fresh judge: forward weeks, or replication in another market (E). Old beds won't do, because 4b looked at all periods.

@@ -58,3 +58,18 @@ Each gets its own amendment, written before its run. Every run is logged in `out
   - Only 609 of 1,126 U2 names have a sector, so the U2 test is weaker.
   - **Not adopted as a return improvement.** A sector cap may still be used live purely as concentration risk control.
 - **Pattern after R1 and R2:** gains found on F&O large caps don't transfer to non-F&O mid-caps. Only momentum plus the trend/vol overlay has held in every test bed.
+- **Amendment 3, US replication (Next E), fixed before running.**
+  - **Universe:** about 100 current US large caps, Yahoo daily auto-adjusted, 2005 → latest. They're today's survivors, so absolute returns are inflated; only comparisons *between variants*, and against random picks, count.
+  - **Regime:** SPY > SMA200. **Costs:** 0.05% per side. Idle cash earns 2%.
+  - **Tests, each run once:**
+    1. **Core:** radj book (007 rules) vs random selection (p).
+    2. **H-slow:** review every 4 weeks vs weekly.
+    3. **H-exposure:** trend switch only vs trend × 15% vol target.
+    4. tug_radj vs radj.
+  - **A hypothesis "holds" if it improves the Sharpe on the US data without worsening max DD by more than 2 points.**
+- **US replication result, 2008–26** (`out/us_replication.json`; 108 tickers, LRC typo lost):
+  1. **Core radj: FAILS in the US.** 8.5% CAGR, Sharpe 0.66, against random picks under the same overlay at 9.3% / 0.83 (p = 0.90). Plain momentum selection has no edge in US large caps over 2008–26. The overlay still works: max DD −22% vs SPY −52%.
+  2. **H-slow (4-week review): not adopted.** Sharpe 0.66 → 0.69, but max DD −22.2% → −26.6%, worse by more than 2 points.
+  3. **H-exposure (trend switch only): not adopted.** Sharpe 0.68, but max DD −30.1%.
+  4. **tug_radj: REPLICATES strongly.** Sharpe 0.66 → 0.91, max DD −22.2% → −17.2%, CAGR 10.7% vs SPY 10.7% (SPY: −51.9% DD, Sharpe 0.61).
+- **Synthesis:** the intraday-vs-overnight signal works in **institution-dominated large caps** (NSE F&O, US large caps). It doesn't work in NSE mid-caps, where plain momentum is stronger. That matches Lou, Polk & Skouras's institutional/retail explanation, and suggests a **universe-dependent score**: tug_radj for large caps, radj for mid-caps.
