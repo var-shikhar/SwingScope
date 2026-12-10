@@ -7,7 +7,7 @@
 
 Detail lives in each `strategies/NNN_*/results.md`; execution status is in `EXECUTION.md`. Update this file at the end of every research session.
 
-Last updated: **11 Dec 2026** (strategy 010, refinements R1 and R2).
+Last updated: **11 Dec 2026** (strategy 010: R1, R2, and Next A attribution done).
 
 ## 1. The graph
 ```mermaid
@@ -99,7 +99,30 @@ flowchart TD
 - **Momentum crashes happen in bear-market rebounds.** Hedging with index shorts makes them worse (R1). Going to cash avoids them.
 - **Letting a model weight many features did worse than one clean mechanism** (009 icw/ridge vs tug).
 
+## 4b. Reverse-engineered: where the money comes from (`010_refine/attribution.py`, `out/attribution_*.json`; 2010–26)
+| | F&O radj | F&O tug_radj | U2 radj | U2 tug_radj |
+|---|---|---|---|---|
+| Score + overlay (the strategy) | 10.3% / −31.8% / Sh 0.79 | 11.6% / −26.3% / 0.94 | 15.7% / −37.2% / 1.09 | 11.4% / −37.6% / 0.84 |
+| Random picks + overlay | 4.3% / Sh 0.39 | 3.6% / 0.34 | 8.0% / 0.62 | 7.5% / 0.59 |
+| Score, trend switch only | 13.1% / −35.4% / 0.78 | 14.1% / −25.8% / 0.95 | 17.2% / −44.8% / 0.89 | 13.1% / −46.4% / 0.78 |
+| Score, no overlay | 15.7% / −46.6% / 0.78 | 17.0% / −38.7% / 0.93 | 23.6% / −46.5% / 0.97 | 18.4% / −50.2% / 0.87 |
+| Random picks, no overlay | 7.1% / −55.1% / 0.43 | | 12.2% / −59.6% / 0.62 | |
+
+1. **The alpha is stock selection,** +6% to +11% a year over random picks in every bed.
+2. **The overlay is a risk dial, not alpha.** It cuts drawdown and CAGR together, and barely moves the Sharpe on F&O (it helps on U2). **Exposure is the main return lever.**
+3. **The edge is slow and doesn't decay** (event study, top 10 vs the universe; per 26 weeks):
+   - F&O radj: +0.18% at 1 week → +3.9% at 26 weeks; U2 radj: +0.38% → +7.5%. t-stats rise with the horizon.
+   - **One week of edge is smaller than a round trip of costs,** so turnover is the enemy. Hold longer: monthly review or a wider buffer.
+4. **Selection only earns in uptrends.**
+   - NIFTY above its SMA200: F&O +0.30%/week (t 3.7), U2 +0.49% (t 4.5).
+   - Below: −0.14% (F&O) and +0.03% (U2).
+   - That's why cash (not a hedge, R1) is right in downtrends.
+
 ## 5. How to improve from here (ranked)
+0. **New hypotheses from 4b** (mechanism-led, not yet tested). They need a fresh judge: forward weeks, or replication in another market (E). Old beds won't do, because 4b looked at all periods.
+   - **H-slow:** review monthly, or widen the buffer to 3N, for the same alpha at lower cost.
+   - **H-exposure:** when the trend is up, run fully invested (trend switch only); use the vol target only when the trend is down or volatility is extreme.
+   - **H-combined:** one book across F&O and U2. U2 holds the bigger selection alpha.
 1. **A, reverse-engineer the return (attribution).** Split the strategy's profit into:
    - market exposure timing (the overlay);
    - selection alpha (vs random under the same overlay);

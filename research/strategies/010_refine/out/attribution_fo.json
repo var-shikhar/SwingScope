@@ -1,0 +1,300 @@
+{
+ "decomposition": {
+  "radj": {
+   "strategy (score + overlay)": {
+    "cagr%": 10.287,
+    "maxdd%": -31.839,
+    "sharpe": 0.788,
+    "exposure%": 58.965
+   },
+   "random picks + overlay": {
+    "cagr%": 4.262,
+    "maxdd%": -41.921,
+    "sharpe": 0.385,
+    "exposure%": 57.93
+   },
+   "score, trend only (no vol target)": {
+    "cagr%": 13.116,
+    "maxdd%": -35.372,
+    "sharpe": 0.784,
+    "exposure%": 72.923
+   },
+   "score, no overlay": {
+    "cagr%": 15.747,
+    "maxdd%": -46.617,
+    "sharpe": 0.781,
+    "exposure%": 98.904
+   },
+   "random picks, no overlay": {
+    "cagr%": 7.126,
+    "maxdd%": -55.132,
+    "sharpe": 0.433,
+    "exposure%": 97.682
+   }
+  },
+  "tug_radj": {
+   "strategy (score + overlay)": {
+    "cagr%": 11.649,
+    "maxdd%": -26.282,
+    "sharpe": 0.94,
+    "exposure%": 63.972
+   },
+   "random picks + overlay": {
+    "cagr%": 3.642,
+    "maxdd%": -42.129,
+    "sharpe": 0.34,
+    "exposure%": 57.665
+   },
+   "score, trend only (no vol target)": {
+    "cagr%": 14.08,
+    "maxdd%": -25.821,
+    "sharpe": 0.952,
+    "exposure%": 72.968
+   },
+   "score, no overlay": {
+    "cagr%": 17.018,
+    "maxdd%": -38.666,
+    "sharpe": 0.932,
+    "exposure%": 98.962
+   },
+   "random picks, no overlay": {
+    "cagr%": 6.416,
+    "maxdd%": -55.872,
+    "sharpe": 0.404,
+    "exposure%": 97.524
+   }
+  }
+ },
+ "event_study": {
+  "radj": {
+   "top10": {
+    "1w": {
+     "excess%": 0.179,
+     "t": 2.54,
+     "per_week%": 0.179
+    },
+    "2w": {
+     "excess%": 0.338,
+     "t": 3.4,
+     "per_week%": 0.169
+    },
+    "4w": {
+     "excess%": 0.636,
+     "t": 4.5,
+     "per_week%": 0.159
+    },
+    "8w": {
+     "excess%": 1.142,
+     "t": 5.78,
+     "per_week%": 0.143
+    },
+    "13w": {
+     "excess%": 1.878,
+     "t": 7.53,
+     "per_week%": 0.144
+    },
+    "26w": {
+     "excess%": 3.88,
+     "t": 11.22,
+     "per_week%": 0.149
+    }
+   },
+   "new_entry": {
+    "1w": {
+     "excess%": 0.244,
+     "t": 1.9,
+     "per_week%": 0.244
+    },
+    "2w": {
+     "excess%": 0.378,
+     "t": 2.23,
+     "per_week%": 0.189
+    },
+    "4w": {
+     "excess%": 0.782,
+     "t": 3.19,
+     "per_week%": 0.195
+    },
+    "8w": {
+     "excess%": 0.904,
+     "t": 2.62,
+     "per_week%": 0.113
+    },
+    "13w": {
+     "excess%": 0.983,
+     "t": 2.24,
+     "per_week%": 0.076
+    },
+    "26w": {
+     "excess%": 2.939,
+     "t": 4.29,
+     "per_week%": 0.113
+    }
+   }
+  },
+  "tug_radj": {
+   "top10": {
+    "1w": {
+     "excess%": 0.122,
+     "t": 2.1,
+     "per_week%": 0.122
+    },
+    "2w": {
+     "excess%": 0.264,
+     "t": 3.27,
+     "per_week%": 0.132
+    },
+    "4w": {
+     "excess%": 0.612,
+     "t": 5.2,
+     "per_week%": 0.153
+    },
+    "8w": {
+     "excess%": 1.142,
+     "t": 6.75,
+     "per_week%": 0.143
+    },
+    "13w": {
+     "excess%": 1.925,
+     "t": 8.88,
+     "per_week%": 0.148
+    },
+    "26w": {
+     "excess%": 4.219,
+     "t": 12.1,
+     "per_week%": 0.162
+    }
+   },
+   "new_entry": {
+    "1w": {
+     "excess%": 0.169,
+     "t": 1.34,
+     "per_week%": 0.169
+    },
+    "2w": {
+     "excess%": 0.219,
+     "t": 1.17,
+     "per_week%": 0.11
+    },
+    "4w": {
+     "excess%": 0.723,
+     "t": 2.78,
+     "per_week%": 0.181
+    },
+    "8w": {
+     "excess%": 1.399,
+     "t": 3.85,
+     "per_week%": 0.175
+    },
+    "13w": {
+     "excess%": 2.343,
+     "t": 4.88,
+     "per_week%": 0.18
+    },
+    "26w": {
+     "excess%": 4.615,
+     "t": 6.17,
+     "per_week%": 0.177
+    }
+   }
+  }
+ },
+ "regimes": {
+  "radj": {
+   "nifty_above_sma200": {
+    "False": {
+     "excess%/wk": -0.136,
+     "t": -0.93,
+     "weeks": 239
+    },
+    "True": {
+     "excess%/wk": 0.297,
+     "t": 3.73,
+     "weeks": 642
+    }
+   },
+   "market_vol_tercile": {
+    "low": {
+     "excess%/wk": 0.162,
+     "t": 1.49,
+     "weeks": 294
+    },
+    "mid": {
+     "excess%/wk": 0.296,
+     "t": 2.46,
+     "weeks": 293
+    },
+    "high": {
+     "excess%/wk": 0.08,
+     "t": 0.59,
+     "weeks": 294
+    }
+   },
+   "market_4w_return_tercile": {
+    "down": {
+     "excess%/wk": 0.194,
+     "t": 1.6,
+     "weeks": 294
+    },
+    "flat": {
+     "excess%/wk": 0.23,
+     "t": 1.88,
+     "weeks": 293
+    },
+    "up": {
+     "excess%/wk": 0.113,
+     "t": 0.92,
+     "weeks": 294
+    }
+   }
+  },
+  "tug_radj": {
+   "nifty_above_sma200": {
+    "False": {
+     "excess%/wk": -0.07,
+     "t": -0.54,
+     "weeks": 239
+    },
+    "True": {
+     "excess%/wk": 0.193,
+     "t": 3.09,
+     "weeks": 642
+    }
+   },
+   "market_vol_tercile": {
+    "low": {
+     "excess%/wk": 0.176,
+     "t": 2.05,
+     "weeks": 294
+    },
+    "mid": {
+     "excess%/wk": 0.035,
+     "t": 0.35,
+     "weeks": 293
+    },
+    "high": {
+     "excess%/wk": 0.154,
+     "t": 1.35,
+     "weeks": 294
+    }
+   },
+   "market_4w_return_tercile": {
+    "down": {
+     "excess%/wk": 0.008,
+     "t": 0.08,
+     "weeks": 294
+    },
+    "flat": {
+     "excess%/wk": 0.288,
+     "t": 2.9,
+     "weeks": 293
+    },
+    "up": {
+     "excess%/wk": 0.069,
+     "t": 0.71,
+     "weeks": 294
+    }
+   }
+  }
+ }
+}
