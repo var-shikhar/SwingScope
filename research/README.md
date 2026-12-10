@@ -44,6 +44,7 @@ research/.venv/Scripts/python.exe research/common/fetch_yf.py          # daily N
 ## Index
 | Path | What |
 |---|---|
+| **`RETEST_PLAN.md`** | **next: re-test tracks (freeze 011, forward ledger, foreign replications, new information) and research-process upgrades** |
 | **`RESEARCH_MAP.md`** | **resume here: graph of every strategy, what each taught, spent holdouts, ranked next steps, lab rules** |
 | **`EXECUTION.md`** | **start here: goal, path, done, pending. Work runs from its Pending list** |
 | `scan/swing_ready.py` | live scan: 002 daily rules on fresh bars (FILLED / ACTIVE / FORMING) |

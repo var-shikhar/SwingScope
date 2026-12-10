@@ -5,7 +5,7 @@
 - which test beds are spent;
 - what to try next, and how.
 
-Detail lives in each `strategies/NNN_*/results.md`; execution status is in `EXECUTION.md`. Update this file at the end of every research session.
+Detail lives in each `strategies/NNN_*/results.md`; execution status is in `EXECUTION.md`. Update this file at the end of every research session. **The plan for what comes next is `RETEST_PLAN.md`.**
 
 Last updated: **11 Dec 2026** (strategy 010: R1, R2, attribution, and US replication done).
 
