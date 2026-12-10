@@ -29,4 +29,5 @@ research/**/*.pdf
 # row-level research outputs (regenerate with the scripts)
 research/01_market_analysis/out/breakout_failures.csv
 research/01_market_analysis/out/pullback_sequences.csv
-research/strategies/*/out/trades_*.csv
+research/strategies/*/out*/trades_*.csv
+research/scan/out/*.log

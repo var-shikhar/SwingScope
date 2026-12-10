@@ -1,0 +1,18 @@
+{
+  "family": "A",
+  "score": "radj",
+  "n": 10,
+  "overlay": "both",
+  "buffer": 2.0,
+  "vol_target": 0.15,
+  "vol_win": 63,
+  "trend_sma": 200,
+  "review_weeks": 1,
+  "rsi_x": 5.0,
+  "mom": false,
+  "mom_edge": 0.7,
+  "exit_sma": 5,
+  "max_bars": 10,
+  "slots": 10,
+  "note": "in-sample region exists; equal-weight calmar 0.217; chosen calmar 0.551"
+}

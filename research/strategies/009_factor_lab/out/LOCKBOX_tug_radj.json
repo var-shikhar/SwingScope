@@ -1,0 +1,128 @@
+{
+  "model": "tug_radj",
+  "symbols": 156,
+  "wf_all": {
+    "model": {
+      "cagr%": 10.3516,
+      "maxdd%": -21.6861,
+      "calmar": 0.4773,
+      "vol%": 12.7269,
+      "sharpe": 0.8499,
+      "exposure%": 64.5766,
+      "turnover_x_per_yr": 5.0028,
+      "cost_drag%_per_yr": 0.7504
+    },
+    "007": {
+      "cagr%": 9.7104,
+      "maxdd%": -22.2884,
+      "calmar": 0.4357,
+      "vol%": 13.3954,
+      "sharpe": 0.77,
+      "exposure%": 59.5014,
+      "turnover_x_per_yr": 5.3568,
+      "cost_drag%_per_yr": 0.8035
+    },
+    "ew_bh_cagr_dd": [
+      9.161573447720572,
+      -43.82536074110005
+    ],
+    "nifty_cagr_dd": [
+      9.985053599207871,
+      -38.43985245274211
+    ],
+    "random_selection": {
+      "cagr_mean": 5.092111981608084,
+      "p_cagr": 0.0
+    }
+  },
+  "2010-12": {
+    "model": {
+      "cagr%": 4.8118,
+      "maxdd%": -16.7255,
+      "calmar": 0.2877,
+      "vol%": 12.3534,
+      "sharpe": 0.4445,
+      "exposure%": 54.9583,
+      "turnover_x_per_yr": 4.7495,
+      "cost_drag%_per_yr": 0.7124
+    },
+    "007": {
+      "cagr%": 9.5329,
+      "maxdd%": -19.4797,
+      "calmar": 0.4894,
+      "vol%": 12.7984,
+      "sharpe": 0.7798,
+      "exposure%": 52.8291,
+      "turnover_x_per_yr": 5.5656,
+      "cost_drag%_per_yr": 0.8348
+    },
+    "ew_bh_cagr_dd": [
+      -2.386728150176254,
+      -40.647869661192374
+    ],
+    "nifty_cagr_dd": [
+      4.129659667693941,
+      -27.88757787913967
+    ]
+  },
+  "2013-18": {
+    "model": {
+      "cagr%": 5.5442,
+      "maxdd%": -17.0184,
+      "calmar": 0.3258,
+      "vol%": 13.0592,
+      "sharpe": 0.4867,
+      "exposure%": 67.2276,
+      "turnover_x_per_yr": 5.8209,
+      "cost_drag%_per_yr": 0.8731
+    },
+    "007": {
+      "cagr%": 3.3377,
+      "maxdd%": -17.3789,
+      "calmar": 0.1921,
+      "vol%": 13.7013,
+      "sharpe": 0.313,
+      "exposure%": 61.2919,
+      "turnover_x_per_yr": 5.8231,
+      "cost_drag%_per_yr": 0.8735
+    },
+    "ew_bh_cagr_dd": [
+      9.003353185233976,
+      -28.612444997523923
+    ],
+    "nifty_cagr_dd": [
+      10.700004083801563,
+      -22.5166030550924
+    ]
+  },
+  "2019-26": {
+    "model": {
+      "cagr%": 16.7421,
+      "maxdd%": -18.9378,
+      "calmar": 0.8841,
+      "vol%": 12.611,
+      "sharpe": 1.3113,
+      "exposure%": 65.9671,
+      "turnover_x_per_yr": 4.7624,
+      "cost_drag%_per_yr": 0.7144
+    },
+    "007": {
+      "cagr%": 14.0961,
+      "maxdd%": -19.1405,
+      "calmar": 0.7365,
+      "vol%": 13.4469,
+      "sharpe": 1.0647,
+      "exposure%": 60.9176,
+      "turnover_x_per_yr": 5.1952,
+      "cost_drag%_per_yr": 0.7793
+    },
+    "ew_bh_cagr_dd": [
+      16.116326230185706,
+      -44.52127065663591
+    ],
+    "nifty_cagr_dd": [
+      11.73906888715084,
+      -38.43985245274211
+    ]
+  }
+}

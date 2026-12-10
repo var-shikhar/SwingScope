@@ -1,0 +1,8 @@
+{
+  "agent": "E",
+  "sset": "S1",
+  "theta": 0.0,
+  "k": 200.0,
+  "min_visits": 50,
+  "note": "no validation region (rule 4): E, S1, theta 0 for the record"
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Install: cp research/scan/com.indicator.daily-scan.plist ~/Library/LaunchAgents/ &&
+     launchctl load ~/Library/LaunchAgents/com.indicator.daily-scan.plist
+     Runs Mon-Fri at 19:30 local time (set the Mac to IST, or adjust). A sleeping Mac runs it on wake. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.indicator.daily-scan</string>
+  <key>ProgramArguments</key>
+  <array><string>/Users/shikhar/Downloads/indicator-research/research/scan/run_daily.sh</string></array>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>19</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Weekday</key><integer>2</integer><key>Hour</key><integer>19</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>19</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Weekday</key><integer>4</integer><key>Hour</key><integer>19</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>19</integer><key>Minute</key><integer>30</integer></dict>
+  </array>
+  <key>StandardErrorPath</key><string>/Users/shikhar/Downloads/indicator-research/research/scan/out/launchd.err.log</string>
+</dict>
+</plist>

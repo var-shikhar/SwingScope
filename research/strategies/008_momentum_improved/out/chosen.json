@@ -1,0 +1,40 @@
+{
+  "score": "radj",
+  "n": 10,
+  "buffer": 2.0,
+  "weight": "eq",
+  "stock_trend": false,
+  "gap_filter": false,
+  "regime": "breadth",
+  "lowvol": true,
+  "vol_target": 0.15,
+  "vol_win": 63,
+  "trend_sma": 200,
+  "review_weeks": 1,
+  "delay": 0,
+  "kept": [
+    "I7",
+    "I8"
+  ],
+  "combine_trail": [
+    {
+      "kept": [
+        "I7",
+        "I8"
+      ],
+      "h1_calmar": 1.1288265192579714,
+      "h1_cagr%": 18.926442685885302,
+      "h1_maxdd%": -16.76647594913566,
+      "h1_sharpe": 1.3056256214608406,
+      "h2_calmar": 1.1934880156602072,
+      "h2_cagr%": 11.923011600391487,
+      "h2_maxdd%": -9.990055571522415,
+      "h2_sharpe": 1.0097669656846937,
+      "is_calmar": 0.9333193484734269,
+      "is_cagr%": 15.648476409042678,
+      "is_maxdd%": -16.76647594913566,
+      "is_sharpe": 1.1765358081546984,
+      "pass": 1.0
+    }
+  ]
+}

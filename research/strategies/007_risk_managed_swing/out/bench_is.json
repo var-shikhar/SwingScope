@@ -1,0 +1,12 @@
+{
+  "equal_weight_buy_hold_cagr%": 15.845725692654366,
+  "equal_weight_buy_hold_maxdd%": -72.93448946919384,
+  "nifty50_cagr%": 10.888207318963762,
+  "nifty50_maxdd%": -59.85591399335757,
+  "equal_weight_calmar": 0.2172597053599354,
+  "ew_tradeable_start_cagr%": 9.990497938867215,
+  "ew_tradeable_start_maxdd%": -62.633736358094524,
+  "ew_tradeable_start_calmar": 0.15950665759022828,
+  "ew_tradeable_start_n": 70,
+  "nifty_calmar": 0.18190695943882948
+}
