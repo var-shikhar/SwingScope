@@ -1,0 +1,166 @@
+{
+  "cfg": {
+    "score": "radj",
+    "n": 10,
+    "buffer": 2.0,
+    "weight": "eq",
+    "stock_trend": false,
+    "gap_filter": false,
+    "regime": "breadth",
+    "lowvol": true,
+    "vol_target": 0.15,
+    "vol_win": 63,
+    "trend_sma": 200,
+    "review_weeks": 1,
+    "delay": 0
+  },
+  "is": {
+    "benchmarks": {
+      "equal_weight_buy_hold_cagr%": 15.845725692654366,
+      "equal_weight_buy_hold_maxdd%": -72.93448946919384,
+      "nifty50_cagr%": 10.888207318963762,
+      "nifty50_maxdd%": -59.85591399335757,
+      "equal_weight_calmar": 0.2172597053599354,
+      "ew_tradeable_start_cagr%": 9.990497938867215,
+      "ew_tradeable_start_maxdd%": -62.633736358094524,
+      "ew_tradeable_start_calmar": 0.15950665759022828,
+      "ew_tradeable_start_n": 70.0,
+      "nifty_calmar": 0.18190695943882948
+    },
+    "008": {
+      "cagr%": 15.6485,
+      "maxdd%": -16.7665,
+      "calmar": 0.9333,
+      "vol%": 13.3245,
+      "sharpe": 1.1765,
+      "exposure%": 47.1534,
+      "turnover_x_per_yr": 6.208,
+      "cost_drag%_per_yr": 0.9312
+    },
+    "008_cash0": {
+      "cagr%": 13.2745,
+      "maxdd%": -20.8284,
+      "calmar": 0.6373,
+      "vol%": 13.3389,
+      "sharpe": 1.0172,
+      "exposure%": 47.1793,
+      "turnover_x_per_yr": 6.137,
+      "cost_drag%_per_yr": 0.9206
+    },
+    "008_fut_costs": {
+      "cagr%": 16.2101,
+      "maxdd%": -16.6473,
+      "calmar": 0.9737,
+      "vol%": 13.3163,
+      "sharpe": 1.2142,
+      "exposure%": 47.1302,
+      "turnover_x_per_yr": 6.22,
+      "cost_drag%_per_yr": 0.4043
+    },
+    "007_cash4": {
+      "cagr%": 14.0753,
+      "maxdd%": -20.95,
+      "calmar": 0.6719,
+      "vol%": 14.6898,
+      "sharpe": 0.9855,
+      "exposure%": 53.6783,
+      "turnover_x_per_yr": 6.5935,
+      "cost_drag%_per_yr": 0.989
+    },
+    "by_year": {
+      "2006": 37.8,
+      "2007": 53.3,
+      "2008": -10.9,
+      "2009": 39.9,
+      "2010": 19.9,
+      "2011": -2.7,
+      "2012": 9.4,
+      "2013": -2.2,
+      "2014": 47.0,
+      "2015": 8.0,
+      "2016": 9.8,
+      "2017": 22.0,
+      "2018": -5.4
+    },
+    "random_selection": {
+      "cagr_mean": 8.362016148818341,
+      "cagr_p05": 4.972565348098753,
+      "cagr_p95": 10.627798367378237,
+      "calmar_mean": 0.3825707498029851,
+      "p_cagr": 0.0,
+      "p_calmar": 0.0
+    }
+  },
+  "oos": {
+    "benchmarks": {
+      "equal_weight_buy_hold_cagr%": 18.84745235388092,
+      "equal_weight_buy_hold_maxdd%": -41.58110520240273,
+      "nifty50_cagr%": 11.839095683654133,
+      "nifty50_maxdd%": -38.43985245274211,
+      "equal_weight_calmar": 0.453269634420199,
+      "ew_tradeable_start_cagr%": 15.431818126880458,
+      "ew_tradeable_start_maxdd%": -44.12456540052069,
+      "ew_tradeable_start_calmar": 0.3497330338963147,
+      "ew_tradeable_start_n": 196.0,
+      "nifty_calmar": 0.3079901437761526
+    },
+    "008": {
+      "cagr%": 10.8146,
+      "maxdd%": -26.1314,
+      "calmar": 0.4139,
+      "vol%": 12.6426,
+      "sharpe": 0.8894,
+      "exposure%": 53.337,
+      "turnover_x_per_yr": 8.6995,
+      "cost_drag%_per_yr": 1.3049
+    },
+    "008_cash0": {
+      "cagr%": 8.808,
+      "maxdd%": -28.545,
+      "calmar": 0.3086,
+      "vol%": 12.6532,
+      "sharpe": 0.7419,
+      "exposure%": 53.3574,
+      "turnover_x_per_yr": 8.6939,
+      "cost_drag%_per_yr": 1.3041
+    },
+    "008_fut_costs": {
+      "cagr%": 11.6441,
+      "maxdd%": -25.1861,
+      "calmar": 0.4623,
+      "vol%": 12.6423,
+      "sharpe": 0.9494,
+      "exposure%": 53.3118,
+      "turnover_x_per_yr": 8.6981,
+      "cost_drag%_per_yr": 0.5654
+    },
+    "007_cash4": {
+      "cagr%": 12.6603,
+      "maxdd%": -20.3219,
+      "calmar": 0.623,
+      "vol%": 14.2588,
+      "sharpe": 0.9219,
+      "exposure%": 57.4208,
+      "turnover_x_per_yr": 6.4723,
+      "cost_drag%_per_yr": 0.9708
+    },
+    "by_year": {
+      "2019": -2.2,
+      "2020": 7.8,
+      "2021": 45.4,
+      "2022": -12.1,
+      "2023": 39.7,
+      "2024": 13.9,
+      "2025": 1.2,
+      "2026": 3.8
+    },
+    "random_selection": {
+      "cagr_mean": 5.288650665410852,
+      "cagr_p05": 2.6253041187464445,
+      "cagr_p95": 8.751391273407739,
+      "calmar_mean": 0.21328076533419388,
+      "p_cagr": 0.0,
+      "p_calmar": 0.04
+    }
+  }
+}
