@@ -9,6 +9,26 @@ Detail lives in each `strategies/NNN_*/results.md`; execution status is in `EXEC
 
 Last updated: **11 Dec 2026** (strategy 010: R1, R2, attribution, and US replication done).
 
+## 0. Resume here (paused 11 Dec 2026, late, mid re-test)
+- **Branches:**
+  - `dev` has 006–010.
+  - `docs/cl/retest-plan` (`RETEST_PLAN.md`) is **waiting for the user's OK to merge**.
+  - Current work is on `feat/cl/retest-011`, stacked on the plan branch.
+- **Done on `feat/cl/retest-011`:**
+  - Process tools: `common/report_card.py`, `common/trials.py` + `TRIALS.csv` (462 trials backfilled from 001–010), `HOLDOUTS.md`, `common/test_causal.py`, `common/benchmarks.py`, `common/pitfalls.md`, `strategies/_template/spec.md`.
+  - **Strategy 012** ("does it work on any instrument?"):
+    - `spec.md` pre-registers the general algorithm (own-SMA200 filter + radj top K + 15% vol target), 20 universes across equities, indices, ETFs, FX and crypto, pass rules, and predictions.
+    - `general.py` (engine) and `universes.py` (ticker lists) are written.
+    - Harness checks pass: the truncation test, and the pure-noise test, which found no false edge.
+    - **No real universe has been run yet.**
+  - **New data:** `common/fetch_nse_mto.py` (NSE delivery %, new information for T5). Fetched 2005 → 8 Jan 2021 (3,977 of 5,437 days, 5.5M rows); **re-run the same command to resume.**
+- **Next, in order:**
+  1. Run 012 on all 20 universes (command in `012_general_algorithm/spec.md`, Status log), then write the scoreboard.
+  2. Finish the delivery fetch, then test the T5 delivery-% filter.
+  3. T5 F&O open-interest filter.
+  4. T1: freeze 011 (combined book) and its `expect.json`.
+  5. T6 bookkeeping.
+
 ## 1. The graph
 ```mermaid
 flowchart TD
