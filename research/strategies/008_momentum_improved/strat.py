@@ -46,6 +46,8 @@ class Cfg:
     trend_sma: int = 200
     review_weeks: int = 1
     delay: int = 0  # robustness: extra days between signal and execution
+    sector_cap: int = 0  # 010 R2: max names per industry when adding (0 = off); needs P["sector"]
+    hedge: bool = False  # 010 R1: when the trend switch is off, keep the book and short NIFTY futures (beta 1)
 
 
 CANDIDATES = {"I1": dict(score="clenow"), "I2": dict(score="resid"), "I3": dict(score="fip"), "I4": dict(weight="invvol"),
@@ -140,7 +142,16 @@ def simulate(cfg: Cfg, start: str, end: str, cost: float = COST["cash"], cash_yi
     g_last = 0.0
     shadow, eq_curve, expo = [], [], []
     traded = costs = 0.0
-    queue = []  # (exec_day, names, g, weights)
+    queue = []  # (exec_day, names, g, weights, hedge_on)
+    hedge_n, hedge_on = 0.0, False
+    if cfg.hedge:
+        if "nifty" not in P:
+            import data  # noqa: PLC0415
+
+            nf = data.bars("NIFTY50")["close"]
+            nf.index = pd.DatetimeIndex(nf.index).normalize()
+            P["nifty"] = nf.reindex(dates.union(nf.index)).ffill().reindex(dates).to_numpy()
+        rn = np.r_[0.0, P["nifty"][1:] / P["nifty"][:-1] - 1]
     review_count = 0
     swap_log = {}
     for d in range(i0, i1):
@@ -151,7 +162,7 @@ def simulate(cfg: Cfg, start: str, end: str, cost: float = COST["cash"], cash_yi
             pending = queue.pop(0)[1:]
         if pending is not None:
             val *= np.where(np.isfinite(po) & np.isfinite(prev_c) & (prev_c > 0), po / prev_c, 1.0)
-            new_names, g, wts = pending
+            new_names, g, wts, hedge_on = pending
             eq = cash + val.sum()
             before = val.copy()
             keep = set(new_names)
@@ -176,11 +187,20 @@ def simulate(cfg: Cfg, start: str, end: str, cost: float = COST["cash"], cash_yi
             traded += tv
             costs += tv * cost
             names = list(new_names)
+            if cfg.hedge:
+                tgt_h = -val.sum() if hedge_on else 0.0
+                hc = abs(tgt_h - hedge_n) * COST["fut"]
+                cash -= hc
+                costs += hc
+                hedge_n = tgt_h
             ratio = np.where(np.isfinite(C[d]) & np.isfinite(po) & (po > 0), C[d] / po, 1.0)
         else:
             ratio = np.where(np.isfinite(cf[d]) & np.isfinite(prev_c) & (prev_c > 0) & np.isfinite(C[d]), cf[d] / prev_c, 1.0)
         val *= ratio
         cash *= 1 + cash_yield / 252
+        if cfg.hedge and hedge_n:
+            cash += hedge_n * rn[d]
+            hedge_n *= 1 + rn[d]
         if names:
             rr = cf[d, names] / cf[d - 1, names] - 1
             shadow.append(float(np.nanmean(rr)) if np.isfinite(rr).any() else 0.0)
@@ -232,7 +252,25 @@ def simulate(cfg: Cfg, start: str, end: str, cost: float = COST["cash"], cash_yi
             order = idx[np.argsort(-sc[idx], kind="stable")]
             rank = {s: r for r, s in enumerate(order)}
             kept = [s for s in names if rank.get(s, 10 ** 9) < cfg.buffer * cfg.n]
-            new = kept + [s for s in order if s not in kept][: cfg.n - len(kept)]
+            if cfg.sector_cap:
+                sec = P["sector"]
+                cnt = {}
+                for s in kept:
+                    if sec[s] >= 0:
+                        cnt[sec[s]] = cnt.get(sec[s], 0) + 1
+                new = list(kept)
+                for s in order:
+                    if len(new) >= cfg.n:
+                        break
+                    if s in kept:
+                        continue
+                    if sec[s] >= 0 and cnt.get(sec[s], 0) >= cfg.sector_cap:
+                        continue
+                    new.append(s)
+                    if sec[s] >= 0:
+                        cnt[sec[s]] = cnt.get(sec[s], 0) + 1
+            else:
+                new = kept + [s for s in order if s not in kept][: cfg.n - len(kept)]
         swap_log[review_count] = len(set(new) - set(names))
         if cfg.weight == "invvol":
             iv = np.array([1 / F["vol63"][d, s] if np.isfinite(F["vol63"][d, s]) and F["vol63"][d, s] > 0 else np.nan
@@ -241,11 +279,12 @@ def simulate(cfg: Cfg, start: str, end: str, cost: float = COST["cash"], cash_yi
             wts = {s: float(w) * len(new) / cfg.n for s, w in zip(new, iv / iv.sum())} if len(new) else {}
         else:
             wts = {s: 1.0 / cfg.n for s in new}
-        g = 1.0 if up[d] else 0.0
+        g = 1.0 if (up[d] or cfg.hedge) else 0.0
+        h_on = bool(cfg.hedge and not up[d])
         hist = np.array(shadow[-cfg.vol_win:])
         sig = hist.std() * np.sqrt(252) if len(hist) >= 20 else np.nan
         g *= min(1.0, cfg.vol_target / sig) if np.isfinite(sig) and sig > 0 else 1.0
-        queue.append((d + 1 + cfg.delay, new, g, wts))
+        queue.append((d + 1 + cfg.delay, new, g, wts, h_on))
     eqs = pd.Series(eq_curve, index=dates[i0:i1])
     out = book.metrics(eqs, float(np.mean(expo)), traded, costs)
     out["_swaps"] = swap_log
