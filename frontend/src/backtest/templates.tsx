@@ -113,6 +113,20 @@ const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       max_bars: 20,
     },
   },
+  {
+    id: 'overnight_up_day',
+    name: 'Overnight after an up day',
+    summary: 'On a day that closes above its open, buy at the close and sell at the next open. Best on index futures or index ETFs (Nifty, Bank Nifty).',
+    evidence: 'Own research on Nifty 50, 2017 to 2026: about +0.06% a trade after costs in 2023 to 2026 when selling at 9:20. Selling at the opening print looks better than you can get, so add about 0.02% slippage per side. One gap night can cost 5 to 9%.',
+    rules: {
+      ...base,
+      entry: [{ type: 'close_vs_open', params: { op: 'above' } }],
+      timing: 'overnight',
+      sizing: 'pct_equity',
+      size_value: 100,
+      max_positions: 1,
+    },
+  },
 ]
 
 export function StrategyTemplates({

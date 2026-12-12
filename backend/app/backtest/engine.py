@@ -3,6 +3,9 @@
 Order of events on each bar, for every symbol:
   1. Orders decided at the previous close fill at this bar's open
      (entries and rule/time exits), with slippage.
+     With timing "overnight", entries fill at the signal bar's own close
+     instead (decide just before the close, buy on the close), and the
+     position is sold at the next bar's open.
   2. Stops and targets are checked against this bar's range. A gap through
      a level fills at the open. If stop and target are both inside the bar
      we assume the stop hit first (we can't know the intrabar path).
@@ -33,6 +36,7 @@ class Rules:
     trail_type: str = "none"  # none | pct | atr
     trail_value: float = 0.0
     max_bars: int | None = None
+    timing: str = "next_open"  # next_open | overnight (buy at the signal close, sell at the next open)
     sizing: str = "pct_equity"  # fixed | pct_equity | risk
     size_value: float = 10.0  # ₹ (fixed), % of equity, or % of equity risked
     capital: float = 1_000_000.0
@@ -99,6 +103,7 @@ def prepare(df: pd.DataFrame, entry_conditions: list[dict], exit_conditions: lis
 
 def run(data: dict[str, SymbolData], rules: Rules, start_time: int, end_time: int) -> dict:
     long = rules.side == "long"
+    overnight = rules.timing == "overnight"
     sign = 1 if long else -1
     slip = rules.slippage_pct / 100
     cost = rules.cost_pct / 100
@@ -148,6 +153,46 @@ def run(data: dict[str, SymbolData], rules: Rules, start_time: int, end_time: in
             value += p.entry_price * p.qty + (mark - p.entry_price) * p.qty * sign
         return value
 
+    def open_position(sym: str, d: SymbolData, i: int, t: int, raw_price: float, sig: int) -> None:
+        """Enter at raw_price on bar i; sig is the bar the decision was made on."""
+        nonlocal cash
+        price = fill_price(raw_price, buying=long)
+        a = d.atr[sig] if sig >= 0 and np.isfinite(d.atr[sig]) else None
+        stop = None
+        if rules.stop_type == "pct":
+            stop = price * (1 - sign * rules.stop_value / 100)
+        elif rules.stop_type == "atr" and a:
+            stop = price - sign * rules.stop_value * a
+        elif rules.stop_type == "swing" and sig >= 0:
+            # YTC-style structure stop: beyond the low (short: high) of the
+            # last N bars up to the signal bar. No trade if the fill is
+            # already past it.
+            n = max(1, int(rules.stop_value))
+            lo = max(0, sig - n + 1)
+            stop = float(d.l[lo:sig + 1].min()) if long else float(d.h[lo:sig + 1].max())
+            if (stop >= price) if long else (stop <= price):
+                return
+        risk = abs(price - stop) if stop is not None else None
+        target = None
+        if rules.target_type == "pct":
+            target = price * (1 + sign * rules.target_value / 100)
+        elif rules.target_type == "r" and risk:
+            target = price + sign * rules.target_value * risk
+        eq = equity()
+        if rules.sizing == "fixed":
+            budget = rules.size_value
+        elif rules.sizing == "risk" and risk:
+            budget = (eq * rules.size_value / 100) / risk * price
+        else:
+            budget = eq * rules.size_value / 100
+        qty = math.floor(min(budget, cash) / (price * (1 + cost)))
+        if qty < 1:
+            return
+        cash -= price * qty * (1 + cost)
+        positions[sym] = Position(sym, i, t, price, qty, stop, target, risk, trail_anchor=price)
+        if overnight:
+            pending_exits[sym] = "overnight"
+
     for t in timeline:
         # 1. Fills at the open.
         for sym, reason in list(pending_exits.items()):
@@ -161,39 +206,7 @@ def run(data: dict[str, SymbolData], rules: Rules, start_time: int, end_time: in
             i = d.pos.get(t)
             if i is None or sym in positions or len(positions) >= rules.max_positions:
                 continue
-            price = fill_price(float(d.o[i]), buying=long)
-            a = d.atr[i - 1] if i > 0 and np.isfinite(d.atr[i - 1]) else None
-            stop = None
-            if rules.stop_type == "pct":
-                stop = price * (1 - sign * rules.stop_value / 100)
-            elif rules.stop_type == "atr" and a:
-                stop = price - sign * rules.stop_value * a
-            elif rules.stop_type == "swing" and i > 0:
-                # YTC-style structure stop: beyond the low (short: high) of the
-                # last N bars up to the signal bar. No trade if the open
-                # already gapped past it.
-                n = max(1, int(rules.stop_value))
-                stop = float(d.l[max(0, i - n):i].min()) if long else float(d.h[max(0, i - n):i].max())
-                if (stop >= price) if long else (stop <= price):
-                    continue
-            risk = abs(price - stop) if stop is not None else None
-            target = None
-            if rules.target_type == "pct":
-                target = price * (1 + sign * rules.target_value / 100)
-            elif rules.target_type == "r" and risk:
-                target = price + sign * rules.target_value * risk
-            eq = equity()
-            if rules.sizing == "fixed":
-                budget = rules.size_value
-            elif rules.sizing == "risk" and risk:
-                budget = (eq * rules.size_value / 100) / risk * price
-            else:
-                budget = eq * rules.size_value / 100
-            qty = math.floor(min(budget, cash) / (price * (1 + cost)))
-            if qty < 1:
-                continue
-            cash -= price * qty * (1 + cost)
-            positions[sym] = Position(sym, i, t, price, qty, stop, target, risk, trail_anchor=price)
+            open_position(sym, d, i, t, float(d.o[i]), i - 1)
         pending_entries = []
 
         # 2. Stops / targets inside the bar.
@@ -241,10 +254,20 @@ def run(data: dict[str, SymbolData], rules: Rules, start_time: int, end_time: in
             for sym, d in data.items()
             if sym not in positions and (i := d.pos.get(t)) is not None and d.entry[i] and i + 1 < len(d.times)
         ]
-        free = rules.max_positions - len(positions) + len([s for s in pending_exits if s in positions])
-        if candidates and free > 0:
+        if overnight:
+            # Buy on this close; the slot frees at the next open.
             candidates.sort(key=lambda s: -data[s].liquidity[data[s].pos[t]])
-            pending_entries = candidates[:free]
+            for sym in candidates:
+                if len(positions) >= rules.max_positions:
+                    break
+                d = data[sym]
+                i = d.pos[t]
+                open_position(sym, d, i, t, float(d.c[i]), i)
+        else:
+            free = rules.max_positions - len(positions) + len([s for s in pending_exits if s in positions])
+            if candidates and free > 0:
+                candidates.sort(key=lambda s: -data[s].liquidity[data[s].pos[t]])
+                pending_entries = candidates[:free]
 
         equity_curve.append((t, round(equity(), 2)))
 

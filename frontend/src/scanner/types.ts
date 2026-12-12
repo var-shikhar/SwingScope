@@ -197,6 +197,19 @@ export const CONDITION_DEFS: Record<string, { name: string; fields: Field[]; def
     ],
     defaults: { op: '>', value: 3 },
   },
+  close_vs_open: {
+    name: 'Close vs open (up / down bar)',
+    fields: [{ key: 'op', label: 'Closes', kind: 'select', options: [['above', 'Above its open'], ['below', 'Below its open']] }],
+    defaults: { op: 'above' },
+  },
+  close_location: {
+    name: 'Close location in the bar',
+    fields: [
+      { key: 'op', label: 'Close is', kind: 'select', options: [['>', 'Above'], ['<', 'Below']] },
+      { key: 'value', label: '% of range (0 = low, 100 = high)', kind: 'float', min: 0, max: 100, step: 5 },
+    ],
+    defaults: { op: '>', value: 70 },
+  },
   high_low_52w: {
     name: '52-week high / low',
     fields: [
@@ -277,6 +290,10 @@ export function describeCondition(c: ScanCondition): string {
       return `Within ${p.within_pct}% of 52-week ${p.kind}`
     case 'day_change':
       return `Change ${p.op === '>' ? 'above' : 'below'} ${p.value}%`
+    case 'close_vs_open':
+      return p.op === 'below' ? 'Closes below its open' : 'Closes above its open'
+    case 'close_location':
+      return `Close ${p.op === '<' ? 'below' : 'above'} ${p.value}% of the bar's range`
     case 'narrow_range':
       return `NR${p.bars}${p.inside ? ' inside bar' : ''}`
     case 'ma_pullback':

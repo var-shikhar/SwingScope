@@ -264,6 +264,20 @@ def day_change(df: pd.DataFrame, p: dict) -> Result:
     return _cmp(chg, op, value), f"{chg:+.1f}% on the bar"
 
 
+def close_vs_open(df: pd.DataFrame, p: dict) -> Result:
+    o, c = float(df["open"].iloc[-1]), float(df["close"].iloc[-1])
+    ok = c > o if p.get("op", "above") == "above" else c < o
+    return ok, f"Closed {(c / o - 1) * 100:+.2f}% from the open"
+
+
+def close_location(df: pd.DataFrame, p: dict) -> Result:
+    h, l, c = (float(df[k].iloc[-1]) for k in ("high", "low", "close"))
+    if h <= l:
+        return False, ""
+    loc = (c - l) / (h - l) * 100
+    return _cmp(loc, p.get("op", ">"), float(p.get("value", 70))), f"Closed at {loc:.0f}% of the bar's range"
+
+
 def _ytc_setup(setup: str) -> Callable[[pd.DataFrame, dict], Result]:
     """YTC setup on the last bar (rules in app.analysis.ytc)."""
 
@@ -299,6 +313,8 @@ CONDITIONS: dict[str, Callable[[pd.DataFrame, dict], Result]] = {
     "trend_template": trend_template,
     "ma_pullback": ma_pullback,
     "day_change": day_change,
+    "close_vs_open": close_vs_open,
+    "close_location": close_location,
     "ytc_pb": _ytc_setup("pb"),
     "ytc_bpb": _ytc_setup("bpb"),
     "ytc_tst": _ytc_setup("tst"),

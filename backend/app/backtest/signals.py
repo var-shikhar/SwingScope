@@ -162,6 +162,19 @@ def day_change(df, p):
     return _cmp(chg, p.get("op", ">"), float(p.get("value", 3))) & chg.notna()
 
 
+def close_vs_open(df, p):
+    """Bar closed above (or below) its own open: an up (down) day on daily bars."""
+    up = df["close"] > df["open"]
+    return up if p.get("op", "above") == "above" else df["close"] < df["open"]
+
+
+def close_location(df, p):
+    """Where the close sits in the bar's range, 0 = low, 100 = high (IBS x 100)."""
+    rng = df["high"] - df["low"]
+    loc = ((df["close"] - df["low"]) / rng.where(rng > 0)) * 100
+    return _cmp(loc, p.get("op", ">"), float(p.get("value", 70))) & loc.notna()
+
+
 def ytc_pb(df, p):
     return ytc.setup_signal(df, p, "pb")
 
@@ -198,6 +211,8 @@ SIGNALS: dict[str, Callable[[pd.DataFrame, dict], pd.Series]] = {
     "trend_template": trend_template,
     "ma_pullback": ma_pullback,
     "day_change": day_change,
+    "close_vs_open": close_vs_open,
+    "close_location": close_location,
     "ytc_pb": ytc_pb,
     "ytc_bpb": ytc_bpb,
     "ytc_tst": ytc_tst,

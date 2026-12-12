@@ -525,6 +525,15 @@ export function RulesEditor<T extends StrategyRules>({
           />
           {rules.trail_type !== 'none' && numField('trail_value', rules.trail_type === 'pct' ? 'Trail %' : 'Trail × ATR')}
           {numField('max_bars', 'Exit after bars (blank = never)', 1, 1, true)}
+          <SelectField
+            label="When to trade"
+            value={rules.timing ?? 'next_open'}
+            onChange={(timing) => patch({ timing })}
+            options={[
+              ['next_open', 'Enter at the next open'],
+              ['overnight', 'Buy the close, sell the next open'],
+            ]}
+          />
         </div>
       </Section>
       {conditionList('exit_conditions', 'Exit rules', 'Optional: exit at the next open when all of these hold.')}

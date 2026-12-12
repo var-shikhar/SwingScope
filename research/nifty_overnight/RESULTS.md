@@ -83,3 +83,13 @@ python diag2.py       # conditional overnight returns
 python overnight.py   # overnight variants, per-year breakdown
 python robust.py      # exit timing, thresholds, cost stress
 ```
+
+## Testing it in SwingScope
+
+The backtester now has a "When to trade" option. "Buy the close, sell the
+next open" buys at the signal bar's close and sells at the next bar's open.
+The "Overnight after an up day" template sets it up with the new
+"Close vs open" condition. On Nifty daily bars it gives the same trades as
+the research: about +0.14% a trade in-sample and +0.10% out-of-sample, which
+is the sell-at-9:15 figure. To match the more realistic 9:20 exit, add
+about 0.02% slippage per side.
