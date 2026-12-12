@@ -341,3 +341,11 @@ Trades losing more than 1% of capital: 11 (rule) and 2 (blend). Median hold 32 d
 - R16 crash guard: halve when strategy vol > 1.5x normal 12.8 / 18.0; bear + high market vol 17.4 / 27.0.
 - R17 equal-risk weights 16.4 / 28.3, dd -23; capped min-variance 16.0 / 26.5, dd -22. Small drop cut, lower return.
 None beats the six-vote rule.
+
+## After-tax P&L and round 18 (pnl15.py, tax lots, FIFO)
+Tax: listed equity STCG 20% (held up to 1 year), LTCG 12.5% above Rs 1.25 lakh a year, losses carried forward; gold and liquid-fund income at 30% slab (gold held over a year 12.5%). Tax paid at the first rebalance of the next year. End value = sell everything on 4 Dec 2026 and pay the tax. Current tax rates applied to all years.
+Rs 10 lakh, Jul 2011 to Dec 2026:
+- 30-stock rule: before tax 48.1x (29.4%/yr). After tax, 0.2% cost: Rs 2.26 cr, 22.6x, 23.1%/yr (IS 19.2, OOS 28.6), worst fall -28%, total tax Rs 68 lakh. 0.3% cost: 19.0x, 21.7%/yr.
+- Blended top 40: after tax 15.3x, 19.9%/yr (16.9 / 24.2), fall -27%. 0.3% cost: 12.9x, 18.6%.
+- Nifty buy and hold after 12.5% LTCG at the end: about 10.4%/yr.
+Round 18 (tax-cutting): no trimming of winners 23.7%/yr but fall -30%; keep holdings while in top 45/60/90: 22.2-22.4%; keep top 60 no trim 23.3%, fall -31%; blend keep top 60: 20.3%. None is a clear gain, so the rule stays as is.
