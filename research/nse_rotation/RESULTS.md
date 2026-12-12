@@ -354,3 +354,19 @@ Round 18 (tax-cutting): no trimming of winners 23.7%/yr but fall -30%; keep hold
 - Base six votes: 18.1 / 28.9, 26.7.
 - Volume surge (20d vs 1y avg) vote: 16.7 / 25.2. Up/down volume ratio vote: 20.9 / 24.5. OBV slope vote: 18.7 / 26.9. Big-volume up days vote: 18.4 / 25.8. As tie-breakers: 23.0-25.2 OOS. Breakout must come on 1.5x volume: 18.6 / 26.7.
 - Rank correlation of each volume signal with next-month return: -0.02 to +0.01, and the sign flips between 2011-19 and 2020-26. Volume adds no information beyond price here. Rule unchanged.
+
+## Round 20: two rebalance sleeves (rot20.py), Rs 10 lakh, Jul 2011 to Dec 2026, half gold when risk-off
+| | before tax | after tax | worst fall (after tax) |
+|---|---|---|---|
+| Month-end only | 48.1x, 29.4%/yr | 22.6x, 23.1%/yr | -28.3% |
+| 10 trading days after month-end only | 43.6x, 28.7% | 20.8x, 22.5% | -27.4% |
+| Two half sleeves (day 0 + day 10) | 45.8x, 29.0% | 21.7x, 22.8% | -23.8% |
+2026 to date: -0.6% (day 0) vs +20.5% (day 10) before tax, so the rebalance day alone moves a single year a lot. Two sleeves keep the return and cut the worst fall by about 4 points.
+
+## Round 21: breakouts on top of the rotation (rot21*.py), before tax, IS / OOS a year
+- Base 18.4 / 29.1 (cash when off).
+- New picks wait for a close above the 5/10/20-day high: 18.0/25.4, 16.1/23.1, 14.9/22.9. Wait for a dip below the 5-day low: 17.4/20.1.
+- Breakout book (top 500, 1% risk, stop under 10-day low within 5%) with the rest in the rotation: 11.2 / 31.0. Book only while rotation is risk-off: 8.6 / 9.8. Only while risk-on: 13.8 / 30.3.
+- Top-1000 breakout book, risk-on only: 12.7 / 35.1, falls -14% / -16%; but 2021 alone was +238% and other years are flat or worse; whole period 19.8x vs 22.3x base, after tax about 18.2% vs 18.9%/yr (approx 20% yearly tax).
+- Pattern breakouts (tight base or 52w high in last 20 days) as the breakout vote, a 7th vote or tie-breaker: 17.2-17.5 / 27.8-28.1.
+No breakout version adds return over the whole period.
