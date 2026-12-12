@@ -315,3 +315,29 @@ Each month, every setting's picks get its share of money (1/30 per pick, times t
 - All blended versions land at about 22% a year for 2014-26, matching the walk-forward. Top 40, equal weight, is the simplest one to follow with almost no loss.
 - Market exposure is the average of the eight switches, so it moves in steps rather than all-in or all-out.
 - Dec 4 2026: breadth 58%, Nifty above its 200-day average, blended exposure 86%. The top 40 overlap heavily with the current 30-stock list (blend13.py prints the list).
+
+## Rupee P&L backtest (pnl14.py, pnl14r.py)
+Start Rs 10 lakh on 4 Jul 2011, end 4 Dec 2026. Costs 0.2% per side on every buy and sell, money not in stocks earns: half GOLDBEES, half liquid fund at 6%/yr. No taxes, no slippage beyond the 0.2%.
+
+| | 30-stock rule (breadth > 50%) | blended top 40 |
+|---|---|---|
+| End value | Rs 4.82 cr (48.2x) | Rs 3.02 cr (30.2x) |
+| Return a year | 29.5% | 25.5% |
+| 2011-19 / 2020-26 | 23.9% / 36.8% | 21.3% / 31.1% |
+| Worst fall | -25.7% (2016) | -22.7% (2016) |
+| Closed trades | 2,272 (151/yr) | 3,713 (247/yr) |
+| Win rate | 51.2% | 47.5% |
+| Avg win / avg loss (stock move) | +15.6% / -7.4% | +14.0% / -7.7% |
+| Avg win / avg loss (share of capital) | +0.53% / -0.25% | +0.32% / -0.14% |
+| Profit factor | 1.85 | 1.68 |
+| Losing years | 2018 -3.7%, 2026 -0.6% | 2018 -8.2%, 2022 -9.5%, 2026 -4.6% |
+Nifty same span: 11.5%/yr, worst fall -36.3%, Rs 10 lakh -> Rs 51 lakh.
+Trades losing more than 1% of capital: 11 (rule) and 2 (blend). Median hold 32 days.
+
+## Rounds 14-17 (q14.py), all with breadth > 50% unless noted. IS / OOS a year, worst fall
+- Base: 18.1 / 28.9, -25.5. Graded switch: 17.0 / 25.5.
+- R14 continuous scores (6 signals averaged): 14.6 / 29.0, -23.0. All 11 signals: 15.8 / 27.0.
+- R15 walk-forward ML: ridge 11.2 / 15.1 (dd -12.7); boosted trees 14.7 / 24.3. Neither beats votes.
+- R16 crash guard: halve when strategy vol > 1.5x normal 12.8 / 18.0; bear + high market vol 17.4 / 27.0.
+- R17 equal-risk weights 16.4 / 28.3, dd -23; capped min-variance 16.0 / 26.5, dd -22. Small drop cut, lower return.
+None beats the six-vote rule.
