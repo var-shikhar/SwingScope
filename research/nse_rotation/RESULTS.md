@@ -349,3 +349,8 @@ Rs 10 lakh, Jul 2011 to Dec 2026:
 - Blended top 40: after tax 15.3x, 19.9%/yr (16.9 / 24.2), fall -27%. 0.3% cost: 12.9x, 18.6%.
 - Nifty buy and hold after 12.5% LTCG at the end: about 10.4%/yr.
 Round 18 (tax-cutting): no trimming of winners 23.7%/yr but fall -30%; keep holdings while in top 45/60/90: 22.2-22.4%; keep top 60 no trim 23.3%, fall -31%; blend keep top 60: 20.3%. None is a clear gain, so the rule stays as is.
+
+## Round 19: volume as a seventh vote (rot19.py), before tax, IS / OOS a year, 2014-26
+- Base six votes: 18.1 / 28.9, 26.7.
+- Volume surge (20d vs 1y avg) vote: 16.7 / 25.2. Up/down volume ratio vote: 20.9 / 24.5. OBV slope vote: 18.7 / 26.9. Big-volume up days vote: 18.4 / 25.8. As tie-breakers: 23.0-25.2 OOS. Breakout must come on 1.5x volume: 18.6 / 26.7.
+- Rank correlation of each volume signal with next-month return: -0.02 to +0.01, and the sign flips between 2011-19 and 2020-26. Volume adds no information beyond price here. Rule unchanged.
