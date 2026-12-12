@@ -98,6 +98,21 @@ const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       target_value: 2,
     },
   },
+  {
+    id: 'ytc_pullback',
+    name: 'YTC pullback (Beggs)',
+    summary: 'In a swing uptrend (higher highs and lows), buy the break of the prior bar after a 2+ bar pullback. Stop under the last 5 bars, target 2R. Best on intraday charts via Chart Strategy.',
+    evidence: 'Practice: Lance Beggs’ YTC price action, turned into fixed rules. Treat results as your own test.',
+    rules: {
+      ...base,
+      entry: [{ type: 'ytc_pb', params: { direction: 'long', trend_strength: 5, min_pb_bars: 2, away_atr: 0.5 } }],
+      stop_type: 'swing',
+      stop_value: 5,
+      target_type: 'r',
+      target_value: 2,
+      max_bars: 20,
+    },
+  },
 ]
 
 export function StrategyTemplates({

@@ -12,7 +12,7 @@ export interface BacktestRequest {
   side: 'long' | 'short'
   entry: ScanCondition[]
   exit_conditions: ScanCondition[]
-  stop_type: 'none' | 'pct' | 'atr'
+  stop_type: 'none' | 'pct' | 'atr' | 'swing'
   stop_value: number
   target_type: 'none' | 'pct' | 'r'
   target_value: number

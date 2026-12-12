@@ -497,9 +497,11 @@ export function RulesEditor<T extends StrategyRules>({
               ['none', 'None'],
               ['pct', '% from entry'],
               ['atr', 'ATR(14) multiple'],
+              ['swing', 'Beyond last N bars (YTC)'],
             ]}
           />
-          {rules.stop_type !== 'none' && numField('stop_value', rules.stop_type === 'pct' ? 'Stop %' : 'Stop × ATR')}
+          {rules.stop_type !== 'none' &&
+            numField('stop_value', rules.stop_type === 'pct' ? 'Stop %' : rules.stop_type === 'swing' ? 'Bars back' : 'Stop × ATR')}
           <SelectField
             label="Target"
             value={rules.target_type}

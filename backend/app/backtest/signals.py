@@ -10,7 +10,7 @@ from collections.abc import Callable
 import numpy as np
 import pandas as pd
 
-from app.analysis import candlestick, chart_patterns
+from app.analysis import candlestick, chart_patterns, ytc
 from app.analysis.indicators import ema, rsi
 from app.analysis.studies import sma
 
@@ -162,6 +162,26 @@ def day_change(df, p):
     return _cmp(chg, p.get("op", ">"), float(p.get("value", 3))) & chg.notna()
 
 
+def ytc_pb(df, p):
+    return ytc.setup_signal(df, p, "pb")
+
+
+def ytc_bpb(df, p):
+    return ytc.setup_signal(df, p, "bpb")
+
+
+def ytc_tst(df, p):
+    return ytc.setup_signal(df, p, "tst")
+
+
+def ytc_bof(df, p):
+    return ytc.setup_signal(df, p, "bof")
+
+
+def ytc_trend(df, p):
+    return ytc.trend_signal(df, p)
+
+
 SIGNALS: dict[str, Callable[[pd.DataFrame, dict], pd.Series]] = {
     "consolidation": consolidation,
     "breakout": breakout,
@@ -178,6 +198,11 @@ SIGNALS: dict[str, Callable[[pd.DataFrame, dict], pd.Series]] = {
     "trend_template": trend_template,
     "ma_pullback": ma_pullback,
     "day_change": day_change,
+    "ytc_pb": ytc_pb,
+    "ytc_bpb": ytc_bpb,
+    "ytc_tst": ytc_tst,
+    "ytc_bof": ytc_bof,
+    "ytc_trend": ytc_trend,
 }
 
 # Scanner conditions that can't be evaluated without hindsight.

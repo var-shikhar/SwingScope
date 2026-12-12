@@ -24,7 +24,7 @@ class RulesIn(BaseModel):
     side: Literal["long", "short"] = "long"
     entry: list[Condition] = Field(..., min_length=1, max_length=10)
     exit_conditions: list[Condition] = Field(default_factory=list, max_length=10)
-    stop_type: Literal["none", "pct", "atr"] = "pct"
+    stop_type: Literal["none", "pct", "atr", "swing"] = "pct"
     stop_value: float = Field(5.0, ge=0, le=100)
     target_type: Literal["none", "pct", "r"] = "r"
     target_value: float = Field(2.0, ge=0, le=100)

@@ -26,8 +26,8 @@ from app.backtest import signals
 @dataclass
 class Rules:
     side: str = "long"  # long | short
-    stop_type: str = "pct"  # none | pct | atr
-    stop_value: float = 5.0
+    stop_type: str = "pct"  # none | pct | atr | swing
+    stop_value: float = 5.0  # %, ATR multiple, or bars (swing: beyond the extreme of the last N bars)
     target_type: str = "r"  # none | pct | r
     target_value: float = 2.0
     trail_type: str = "none"  # none | pct | atr
@@ -168,6 +168,14 @@ def run(data: dict[str, SymbolData], rules: Rules, start_time: int, end_time: in
                 stop = price * (1 - sign * rules.stop_value / 100)
             elif rules.stop_type == "atr" and a:
                 stop = price - sign * rules.stop_value * a
+            elif rules.stop_type == "swing" and i > 0:
+                # YTC-style structure stop: beyond the low (short: high) of the
+                # last N bars up to the signal bar. No trade if the open
+                # already gapped past it.
+                n = max(1, int(rules.stop_value))
+                stop = float(d.l[max(0, i - n):i].min()) if long else float(d.h[max(0, i - n):i].max())
+                if (stop >= price) if long else (stop <= price):
+                    continue
             risk = abs(price - stop) if stop is not None else None
             target = None
             if rules.target_type == "pct":

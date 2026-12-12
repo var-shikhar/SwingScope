@@ -132,7 +132,8 @@ def test_new_conditions_match_their_backtest_signals():
         "time": np.arange(400) * 86400, "open": close * 0.995, "high": close * 1.01,
         "low": close * 0.99, "close": close, "volume": rng.integers(100_000, 1_000_000, 400),
     })
-    for t in ["new_high", "narrow_range", "trend_template", "ma_pullback", "day_change"]:
+    for t in ["new_high", "narrow_range", "trend_template", "ma_pullback", "day_change",
+              "ytc_pb", "ytc_bpb", "ytc_tst", "ytc_bof", "ytc_trend"]:
         assert t in signals.SIGNALS
         for n in range(260, 400, 7):
             sub = df.iloc[:n].reset_index(drop=True)

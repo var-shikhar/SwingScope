@@ -14,7 +14,7 @@ from collections.abc import Callable
 import numpy as np
 import pandas as pd
 
-from app.analysis import candlestick, chart_patterns
+from app.analysis import candlestick, chart_patterns, ytc
 from app.analysis.indicators import ema, rsi
 from app.analysis.studies import atr, sma
 
@@ -264,6 +264,24 @@ def day_change(df: pd.DataFrame, p: dict) -> Result:
     return _cmp(chg, op, value), f"{chg:+.1f}% on the bar"
 
 
+def _ytc_setup(setup: str) -> Callable[[pd.DataFrame, dict], Result]:
+    """YTC setup on the last bar (rules in app.analysis.ytc)."""
+
+    def fn(df: pd.DataFrame, p: dict) -> Result:
+        if len(df) < 2:
+            return False, ""
+        hit = bool(ytc.setup_signal(df, p, setup).iloc[-1])
+        return hit, f"{ytc.NAMES[setup]}, {p.get('direction', 'long')} trigger"
+
+    return fn
+
+
+def ytc_trend(df: pd.DataFrame, p: dict) -> Result:
+    """YTC trend structure from swing highs and lows."""
+    want = p.get("direction", "up")
+    return bool(ytc.trend_signal(df, p).iloc[-1]), f"Swing structure: {want}"
+
+
 CONDITIONS: dict[str, Callable[[pd.DataFrame, dict], Result]] = {
     "consolidation": consolidation,
     "breakout": breakout,
@@ -281,6 +299,11 @@ CONDITIONS: dict[str, Callable[[pd.DataFrame, dict], Result]] = {
     "trend_template": trend_template,
     "ma_pullback": ma_pullback,
     "day_change": day_change,
+    "ytc_pb": _ytc_setup("pb"),
+    "ytc_bpb": _ytc_setup("bpb"),
+    "ytc_tst": _ytc_setup("tst"),
+    "ytc_bof": _ytc_setup("bof"),
+    "ytc_trend": ytc_trend,
 }
 
 

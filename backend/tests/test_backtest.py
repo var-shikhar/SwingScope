@@ -137,6 +137,11 @@ def test_signals_have_no_lookahead():
         "trend_template": {},
         "ma_pullback": {"length": 20, "trend": 100},
         "day_change": {"op": ">", "value": 1},
+        "ytc_pb": {"direction": "long"},
+        "ytc_bpb": {"direction": "short"},
+        "ytc_tst": {"direction": "long", "trend": "any"},
+        "ytc_bof": {"direction": "short"},
+        "ytc_trend": {"direction": "up"},
     }
     assert set(params) == set(signals.SIGNALS)
     for name, p in params.items():

@@ -205,6 +205,58 @@ export const CONDITION_DEFS: Record<string, { name: string; fields: Field[]; def
     ],
     defaults: { kind: 'high', within_pct: 3 },
   },
+  ytc_pb: {
+    name: 'YTC pullback (PB)',
+    fields: [
+      { key: 'direction', label: 'Side', kind: 'select', options: [['long', 'Long'], ['short', 'Short']] },
+      { key: 'trend_strength', label: 'Trend swing bars', kind: 'int', min: 2, max: 20 },
+      { key: 'min_pb_bars', label: 'Min pullback bars', kind: 'int', min: 1, max: 10 },
+      { key: 'away_atr', label: 'Min depth × ATR', kind: 'float', min: 0, max: 5, step: 0.1 },
+    ],
+    defaults: { direction: 'long', trend_strength: 5, min_pb_bars: 2, away_atr: 0.5 },
+  },
+  ytc_bpb: {
+    name: 'YTC breakout pullback (BPB)',
+    fields: [
+      { key: 'direction', label: 'Side', kind: 'select', options: [['long', 'Long'], ['short', 'Short']] },
+      { key: 'strength', label: 'Swing bars each side', kind: 'int', min: 1, max: 10 },
+      { key: 'zone_atr', label: 'Zone ± ATR', kind: 'float', min: 0, max: 2, step: 0.05 },
+      { key: 'within', label: 'Setup within bars', kind: 'int', min: 1, max: 10 },
+      { key: 'bpb_bars', label: 'Breakout within bars', kind: 'int', min: 3, max: 100 },
+      { key: 'trend', label: 'Trend filter', kind: 'select', options: [['not_against', 'Up or sideways'], ['with', 'With trend'], ['any', 'Any']] },
+    ],
+    defaults: { direction: 'long', strength: 2, zone_atr: 0.25, within: 3, bpb_bars: 20, trend: 'not_against' },
+  },
+  ytc_tst: {
+    name: 'YTC test of S/R (TST)',
+    fields: [
+      { key: 'direction', label: 'Side', kind: 'select', options: [['long', 'Long'], ['short', 'Short']] },
+      { key: 'strength', label: 'Swing bars each side', kind: 'int', min: 1, max: 10 },
+      { key: 'zone_atr', label: 'Zone ± ATR', kind: 'float', min: 0, max: 2, step: 0.05 },
+      { key: 'within', label: 'Setup within bars', kind: 'int', min: 1, max: 10 },
+      { key: 'trend', label: 'Trend filter', kind: 'select', options: [['not_against', 'Up or sideways'], ['with', 'With trend'], ['any', 'Any']] },
+    ],
+    defaults: { direction: 'long', strength: 2, zone_atr: 0.25, within: 3, trend: 'not_against' },
+  },
+  ytc_bof: {
+    name: 'YTC breakout failure (BOF)',
+    fields: [
+      { key: 'direction', label: 'Side', kind: 'select', options: [['long', 'Long'], ['short', 'Short']] },
+      { key: 'strength', label: 'Swing bars each side', kind: 'int', min: 1, max: 10 },
+      { key: 'zone_atr', label: 'Zone ± ATR', kind: 'float', min: 0, max: 2, step: 0.05 },
+      { key: 'within', label: 'Setup within bars', kind: 'int', min: 1, max: 10 },
+      { key: 'trend', label: 'Trend filter', kind: 'select', options: [['not_against', 'Up or sideways'], ['with', 'With trend'], ['any', 'Any']] },
+    ],
+    defaults: { direction: 'long', strength: 2, zone_atr: 0.25, within: 3, trend: 'not_against' },
+  },
+  ytc_trend: {
+    name: 'YTC trend (swing structure)',
+    fields: [
+      { key: 'direction', label: 'Trend', kind: 'select', options: [['up', 'Up (HH + HL)'], ['down', 'Down (LH + LL)'], ['sideways', 'Sideways']] },
+      { key: 'trend_strength', label: 'Swing bars each side', kind: 'int', min: 2, max: 20 },
+    ],
+    defaults: { direction: 'up', trend_strength: 5 },
+  },
 }
 
 /** One line in plain words for a condition, e.g. "RSI(2) below 10". */
@@ -243,6 +295,13 @@ export function describeCondition(c: ScanCondition): string {
       return `${p.direction === 'any' ? 'Any' : p.direction} chart pattern, last ${p.within} bars`
     case 'near_zone':
       return `Within ${p.within_atr} ATR of ${p.kind}`
+    case 'ytc_pb':
+    case 'ytc_bpb':
+    case 'ytc_tst':
+    case 'ytc_bof':
+      return `${def.name}, ${p.direction}`
+    case 'ytc_trend':
+      return `Swing trend ${p.direction}`
     default:
       return def.name
   }
