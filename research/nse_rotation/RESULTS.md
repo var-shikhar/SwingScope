@@ -186,3 +186,17 @@ holding cost 2.35% of capital in a month, and only 0.6% of holdings lost more th
 
 Sizing by volatility trades return for smaller drops roughly one for one; it does not add edge. It is a risk dial.
 Sector caps were not tested: the free data has no sector labels.
+
+## Round 7 (Dec 12): momentum refinements from quant research and a Nifty hedge (`rot5.py`, breadth version)
+
+| Change | 2011–19 ann / drop / Sharpe | 2020–26 ann / drop / Sharpe |
+|---|---|---|
+| Base (6 votes, need 4) | 18.4% / -25% / 1.24 | 28.6% / -18% / 1.48 |
+| + residual momentum (market effect removed), need 5 of 7 | 18.9% / -25% / 1.28 | 29.8% / -18% / 1.55 |
+| + smooth momentum (many small up days), need 4 of 7 | 18.5% / -25% / 1.25 | 29.8% / -21% / 1.54 |
+| Smooth momentum replacing 12-1 momentum | 15.8% / -23% / 1.18 | 28.1% / -18% / 1.54 |
+| Residual momentum replacing 12-1 momentum | 15.8% / -25% / 1.19 | 23.0% / -18% / 1.34 |
+
+Residual momentum as a seventh vote gives a small gain in both periods (about +0.5 to +1.2 points a year), within noise.
+Shorting Nifty futures while the rotation sits in cash (36% of days) lowered returns: half hedge 14.6% / 25.5% a year,
+full hedge 10.6% / 22.1%. Cash is the better choice when breadth is weak.
