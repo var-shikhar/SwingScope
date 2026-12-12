@@ -222,3 +222,23 @@ All on the breadth-filter rotation (base: 18.4% IS / 28.6% OOS a year, drops -25
 - Trend exits cut returns and barely change drops: sold stocks often recover within the month.
 - Skipping stretched stocks does not help: strong stocks keep running.
 - Weekly short-term reversal (buy last week's 10 worst losers in an uptrend, hold a week): 16% / 23% a year before costs, but about 21% a year of costs leaves -3% / +1%. Rejected.
+
+## Round 9: vote sizing, gold in risk-off months, slower rebalancing
+
+Breadth-filter rotation, 30 stocks, 0.2% per side. The rotation is in cash about 40% of days.
+
+| Rule | IS a year | IS drop | OOS a year | OOS drop | Worst year |
+|---|---|---|---|---|---|
+| Base, cash earns 0% | 18.4% | -25% | 28.6% | -18% | -6.8% |
+| Base, cash earns 6% (liquid ETF) | 21.4% | -25% | 30.8% | -18% | -3.1% |
+| More money in 6-vote stocks (x1.5, x2, votes-3) | 17.9-18.1% | -23/-24% | 27.3-27.9% | -18% | -7 to -8% |
+| Risk-off: GOLDBEES if gold > its 200-day avg | 24.0% | -27% | 43.8% | -20% | -14.2% (2018) |
+| Risk-off: always GOLDBEES | 26.5% | -28% | 41.9% | -20% | -5.3% |
+| Risk-off: long gilt ETF (from 2016) | 20.4% | -25% | 31.5% | -23% | -1.4% |
+| Quarterly picks, monthly cash check | 16.2% | -25% | 24.1% | -19% | -8.2% |
+| Everything quarterly | 17.8% | -29% | 16.9% | -39% | -12.1% |
+
+- Vote-weighted sizing does not help: 4- and 5-vote stocks do as well as 6-vote ones.
+- Gold in risk-off months is the first change that clearly lifts both periods. Without 2025 (gold +72%) it still adds about 6 points IS and 7 points OOS (24.0% / 39.8%).
+- Caveat: gold had an unusually strong decade in rupees; gold lost money in 2013-15 and 2018, which is where this version lags.
+- Slower rebalancing lowers returns; monthly stays.
