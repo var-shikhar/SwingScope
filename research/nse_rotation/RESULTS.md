@@ -299,3 +299,19 @@ Grid of 72 settings: top cut 20/30/40%, universe top 300/500/750, eight market s
 - Choosing settings with hindsight adds about 4-5 points a year. The honest expectation is about 22% a year, roughly 9 points above Nifty.
 - The walk-forward mostly settled on the top-750 universe and a 45% breadth cut-off.
 - Running all settings together (average) gives the smallest drop and needs no choice of setting.
+
+## Round 13: one blended stock list from all 72 settings
+
+Each month, every setting's picks get its share of money (1/30 per pick, times that setting's market exposure, averaged over the 72 settings). Costs 0.2% per side; spare money in cash at 0%.
+
+| Version | IS a year | OOS a year | 2014-26 a year | 2014-26 drop | Names | Turnover (one way, a year) |
+|---|---|---|---|---|---|---|
+| Full blend, blended weights | 15.6% | 24.1% | 22.0% | -22% | ~69 | ~450% |
+| Top 30 of blend, equal weight | 14.7% | 26.3% | 22.3% | -25% | 30 | ~480% |
+| Top 40 of blend, equal weight | 16.2% | 24.3% | 22.3% | -23% | 40 | ~475% |
+| Top 50 of blend, equal weight | 17.0% | 23.3% | 22.4% | -23% | 50 | ~465% |
+| Fixed rule (reference, uses hindsight) | 18.1% | 28.9% | 26.7% | -26% | 30 | - |
+
+- All blended versions land at about 22% a year for 2014-26, matching the walk-forward. Top 40, equal weight, is the simplest one to follow with almost no loss.
+- Market exposure is the average of the eight switches, so it moves in steps rather than all-in or all-out.
+- Dec 4 2026: breadth 58%, Nifty above its 200-day average, blended exposure 86%. The top 40 overlap heavily with the current 30-stock list (blend13.py prints the list).
