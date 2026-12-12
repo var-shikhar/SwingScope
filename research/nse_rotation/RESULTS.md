@@ -200,3 +200,25 @@ Sector caps were not tested: the free data has no sector labels.
 Residual momentum as a seventh vote gives a small gain in both periods (about +0.5 to +1.2 points a year), within noise.
 Shorting Nifty futures while the rotation sits in cash (36% of days) lowered returns: half hedge 14.6% / 25.5% a year,
 full hedge 10.6% / 22.1%. Cash is the better choice when breadth is weak.
+
+## Round 8: hold count, turnover buffer, trend exits, stretched entries, short-term reversal
+
+All on the breadth-filter rotation (base: 18.4% IS / 28.6% OOS a year, drops -25% / -18%). Costs 0.2% per side.
+
+| Rule | IS a year | IS drop | OOS a year | OOS drop |
+|---|---|---|---|---|
+| Base, 30 stocks | 18.4% | -25% | 28.6% | -18% |
+| 15 stocks | 14.8% | -28% | 23.8% | -27% |
+| 20 stocks | 15.2% | -26% | 26.8% | -23% |
+| 40 stocks | 18.3% | -26% | 27.7% | -18% |
+| Keep holdings while in top 60 | 16.9% | -24% | 27.5% | -18% |
+| Sell on Friday close below 50-day avg | 13.8% | -23% | 25.1% | -19% |
+| Sell on Friday close below 10-day low | 10.6% | -22% | 24.0% | -17% |
+| Sell on any close below 10-day low | 4.0% | -19% | 15.5% | -25% |
+| Skip picks >12% above 20-day avg | 16.5% | -24% | 28.3% | -19% |
+
+- Fewer stocks raise risk and lower returns. 30-40 is the right range.
+- Turnover buffers keep weaker names and slightly lower returns.
+- Trend exits cut returns and barely change drops: sold stocks often recover within the month.
+- Skipping stretched stocks does not help: strong stocks keep running.
+- Weekly short-term reversal (buy last week's 10 worst losers in an uptrend, hold a week): 16% / 23% a year before costs, but about 21% a year of costs leaves -3% / +1%. Rejected.
