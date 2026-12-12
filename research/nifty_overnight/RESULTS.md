@@ -64,6 +64,21 @@ day's range) gives +0.057% out-of-sample, PF 1.47.
 - Tail risk: the worst single nights were -9.1% (20 March 2020) and -4.2%.
   One overnight gap can erase months of gains.
 
+## Multi-day swing rules on Nifty (daily bars, `swing.py`)
+
+Decide at the close, trade at the close, 0.035% cost per round trip.
+
+| Rule | OOS a year | OOS max DD | OOS Sharpe | Verdict |
+|---|---|---|---|---|
+| Buy and hold | 9.5% | -15.7% | 0.79 | Benchmark |
+| RSI(2) < 10 and above SMA 200, exit above SMA 5 | 3.5% (in the market 14% of days) | -3.7% | 0.78 | Holds up: +0.35% a trade in-sample, +0.42% out-of-sample, about 8 trades a year |
+| Above SMA 50 | 7.4% | -10.6% | 0.84 | Buy and hold with smaller drawdowns, no extra return |
+| Donchian 55/27 breakout | 6.6% | -7.4% | 0.82 | Same story |
+| Donchian 20/10, IBS < 0.2 dips, turn of month | 1–3% | up to -21% | 0.2–0.45 | Rejected |
+
+None of these beats the overnight rule on risk-adjusted return. The RSI(2)
+dip rule is the only one worth keeping, as a second, rarely used signal.
+
 ## Caveats
 
 - Tested on the index. Nifty futures carry a basis and their own opening
@@ -82,6 +97,7 @@ python run1.py        # intraday strategies (rejected)
 python diag2.py       # conditional overnight returns
 python overnight.py   # overnight variants, per-year breakdown
 python robust.py      # exit timing, thresholds, cost stress
+python swing.py       # multi-day swing rules on daily bars
 ```
 
 ## Testing it in SwingScope
