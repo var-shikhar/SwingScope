@@ -259,3 +259,27 @@ Breadth-filter rotation, 30 stocks, 0.2% per side. The rotation is in cash about
 - The OOS gain is concentrated: without 2020 and 2025, OOS is 31.6% with gold vs 31.0% with cash. The IS gain (+8 points) is spread over 2011, 2012, 2016 and 2019.
 - Holding gold all the time is worse than switching into it: the rotation pays for gold's flat risk-on years.
 - Conclusion: the link between weak breadth and strong gold looks real, but its size is uncertain. 50% gold plus 50% liquid fund keeps most of the gain with no extra drawdown.
+
+## Round 11: are the settings tuned to the past?
+
+One setting changed at a time; breadth filter, cash at 0%. Base here: 18.1% IS / 28.9% OOS.
+
+Robust (within about 2 points either way):
+- Votes needed 3, 4 or 5; 52-week-high band 5-15%; trend averages 20/100, 50/200, 100/200; breakout windows 20/55/100 days; top cut 20%.
+
+Sensitive:
+- Top 40% cut: 14.7% / 21.8% (too many average stocks get in).
+- Universe size: top 200 10.4% / 22.2%, top 300 14.0% / 28.6%, top 750 18.7% / 24.9%. The edge is strongest in mid-caps.
+- Breadth threshold is the most fragile setting: 40% 19.6% / 20.8% (drop -35%), 45% 19.8% / 26.2%, 55% 12.3% / 26.3%, 60% 12.2% / 23.2%.
+- Costs: 0.3% per side 17.1% / 27.4%; 0.5% per side 15.0% / 24.4%.
+
+Smoother market switches (rot11b.py):
+| Switch | IS a year | OOS a year | OOS drop | Worst year |
+|---|---|---|---|---|
+| Breadth > 50% (current) | 18.1% | 28.9% | -18% | -6.4% |
+| Graded: 0% invested at 40% breadth to 100% at 60% | 17.0% | 25.5% | -19% | -6.1% |
+| Average of 5 thresholds (40-60%) | 16.5% | 25.4% | -20% | -7.5% |
+| Nifty > 200-day avg only | 18.2% | 29.3% | -18% | -12.9% |
+| Half Nifty switch + half breadth > 50% | 18.3% | 29.2% | -18% | -6.2% |
+
+Conclusion: stock selection is robust. The exact breadth cut-off of 50% looks partly lucky; a graded switch that does not depend on one number gives about 17% / 25%, which is a more honest expectation.
