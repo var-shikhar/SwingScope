@@ -242,3 +242,20 @@ Breadth-filter rotation, 30 stocks, 0.2% per side. The rotation is in cash about
 - Gold in risk-off months is the first change that clearly lifts both periods. Without 2025 (gold +72%) it still adds about 6 points IS and 7 points OOS (24.0% / 39.8%).
 - Caveat: gold had an unusually strong decade in rupees; gold lost money in 2013-15 and 2018, which is where this version lags.
 - Slower rebalancing lowers returns; monthly stays.
+
+## Round 10: stress test of the gold sleeve
+
+| Risk-off months hold | IS a year | IS drop | OOS a year | OOS drop | Worst year |
+|---|---|---|---|---|---|
+| Cash at 0% (base) | 18.4% | -25% | 28.6% | -18% | -6.8% |
+| Cash at 6% | 21.4% | -25% | 30.8% | -18% | -3.1% |
+| 100% gold | 26.5% | -28% | 41.9% | -20% | -5.3% |
+| 50% gold, 50% cash at 6% | 24.2% | -26% | 36.5% | -18% | -4.2% |
+| 33% gold, rest cash at 6% | 23.3% | -25% | 34.6% | -18% | -3.8% |
+| Static 75% rotation + 25% gold, always | 15.6% | -20% | 26.6% | -15% | -3.4% |
+
+- Gold earned 26.6% a year on risk-off days and 3.3% on risk-on days (2011-26). The gap holds in all four sub-periods (2011-15: 15.6% vs -7.2%; 2016-19: 21.0% vs 4.0%; 2020-22: 38.5% vs 4.0%; 2023-26: 49.3% vs 13.8%). 2007-11, using Nifty < 200-day avg as the switch: 17.4% vs 13.5%, a smaller gap.
+- Gold beat cash in 10 of the 12 years with risk-off months; it lost in 2015 (-6.5 points) and 2026 (-5.8 points).
+- The OOS gain is concentrated: without 2020 and 2025, OOS is 31.6% with gold vs 31.0% with cash. The IS gain (+8 points) is spread over 2011, 2012, 2016 and 2019.
+- Holding gold all the time is worse than switching into it: the rotation pays for gold's flat risk-on years.
+- Conclusion: the link between weak breadth and strong gold looks real, but its size is uncertain. 50% gold plus 50% liquid fund keeps most of the gain with no extra drawdown.
