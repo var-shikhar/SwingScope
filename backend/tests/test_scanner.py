@@ -132,11 +132,22 @@ def test_new_conditions_match_their_backtest_signals():
         "time": np.arange(400) * 86400, "open": close * 0.995, "high": close * 1.01,
         "low": close * 0.99, "close": close, "volume": rng.integers(100_000, 1_000_000, 400),
     })
-    for t in ["new_high", "narrow_range", "trend_template", "ma_pullback", "day_change"]:
+    for t in ["new_high", "narrow_range", "trend_template", "ma_pullback", "day_change",
+              "ytc_pb", "ytc_bpb", "ytc_tst", "ytc_bof", "ytc_trend",
+              "close_vs_open", "close_location"]:
         assert t in signals.SIGNALS
         for n in range(260, 400, 7):
             sub = df.iloc[:n].reset_index(drop=True)
             assert scanner.CONDITIONS[t](sub, {})[0] == bool(signals.SIGNALS[t](sub, {}).fillna(False).iloc[-1]), (t, n)
+
+
+def test_close_vs_open_and_close_location():
+    df = pd.DataFrame({"time": [0, 86400], "open": [100, 100], "high": [101, 104], "low": [99, 98],
+                       "close": [100, 103], "volume": [1, 1]})
+    assert scanner.close_vs_open(df, {"op": "above"})[0]
+    assert not scanner.close_vs_open(df, {"op": "below"})[0]
+    assert scanner.close_location(df, {"op": ">", "value": 70})[0]  # 5 of 6 = 83%
+    assert not scanner.close_location(df, {"op": ">", "value": 90})[0]
 
 
 def test_52_week_breakout_and_trend_template():

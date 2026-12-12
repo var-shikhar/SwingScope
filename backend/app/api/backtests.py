@@ -24,13 +24,14 @@ class RulesIn(BaseModel):
     side: Literal["long", "short"] = "long"
     entry: list[Condition] = Field(..., min_length=1, max_length=10)
     exit_conditions: list[Condition] = Field(default_factory=list, max_length=10)
-    stop_type: Literal["none", "pct", "atr"] = "pct"
+    stop_type: Literal["none", "pct", "atr", "swing"] = "pct"
     stop_value: float = Field(5.0, ge=0, le=100)
     target_type: Literal["none", "pct", "r"] = "r"
     target_value: float = Field(2.0, ge=0, le=100)
     trail_type: Literal["none", "pct", "atr"] = "none"
     trail_value: float = Field(0.0, ge=0, le=100)
     max_bars: int | None = Field(None, ge=1, le=1000)
+    timing: Literal["next_open", "overnight"] = "next_open"
     sizing: Literal["fixed", "pct_equity", "risk"] = "pct_equity"
     size_value: float = Field(10.0, gt=0)
     capital: float = Field(1_000_000, gt=0)
@@ -56,6 +57,7 @@ class RulesIn(BaseModel):
             trail_type=self.trail_type,
             trail_value=self.trail_value,
             max_bars=self.max_bars,
+            timing=self.timing,
             sizing=self.sizing,
             size_value=self.size_value,
             capital=self.capital,
