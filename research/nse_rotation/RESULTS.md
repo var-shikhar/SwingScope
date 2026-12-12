@@ -158,3 +158,19 @@ when a stop just under the 10-day low is within 5%, 1% of capital at risk. About
 
 The overlay's 2020–26 gain comes almost entirely from 2021 (+238% that year); breakouts lost money in 2019, 2022, 2025
 and 2026. Mixing smooths the ride (higher Sharpe, smaller drops) but lowers the return. Rotation alone keeps the best return.
+
+## Round 5 (Dec 12): the losing years and cutting losers (`rot2.py`, `rot3.py`)
+
+**Market filter.** Replacing "Nifty above its 200-day average" with "more than half of the top-500 stocks above their own
+200-day average" (breadth) kept the overall result (18.4% / 28.6% a year, same worst drop) and fixed two losing years:
+2015 went from -6.7% to +9.4% and 2026 (to Dec 4) from -12.7% to +1.4%. 2018 (-6.8%) and 2019 (-1.8%) barely changed.
+Checking the filter weekly instead of monthly made every version worse (whipsaw). Other filters (an equal-weight
+index above its 100 or 200-day average, combinations) were worse in at least one period.
+
+**Weekly loser review.** Selling holdings down 5%, 8%, 10% or 15% at a Friday close and replacing them with the next-ranked
+stock did not help: 2011–19 fell to 15–18% a year and 2020–26 stayed at 27–29%. Losers inside a month often recover.
+
+**Risk per holding, as it stands** (breadth version, 3,540 stock-months): each stock is 1/30 of capital. 57% of holdings
+gain; the average gain is 0.36% of capital and the average loss 0.25% (reward to risk about 1.5). The worst single
+holding cost 2.35% of capital in a month, and only 0.6% of holdings lost more than 1% of capital. Spreading money over
+30 stocks already caps the loss from any one stock.
