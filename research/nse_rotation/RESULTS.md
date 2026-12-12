@@ -74,3 +74,47 @@ git clone --depth 1 https://github.com/BennyThadikaran/eod2_data
 export BHAV_DIR=$PWD/nse-data-bank/data EOD2_DIR=$PWD/eod2_data
 python build.py && python wide.py && python adjust.py && python final_run.py && python robust2.py
 ```
+
+## Round 2 (Dec 12): trade counts, candlesticks, chart patterns, active swing trading
+
+**How often the consensus rule trades.** About 180 new positions a year (15 a month), 2,553 trades from 2012 to 2026.
+The median holding is about one month. A stock is bought 1.4 times a year on average, and 92 to 171 different stocks
+are held in a year. (`tradecount.py`)
+
+**Candlestick patterns** (`candles.py`, all 61 TA-Lib patterns, top-500 liquid stocks, buy next open, excess over the
+average liquid stock over 5/10/20 days). 45 of 234 pattern-direction-horizon cases were significant in 2011–19,
+14 stayed significant in 2020–26, and only 2 moved more than a 0.4% round trip: the bearish marubozu and closing
+marubozu (a big red candle), after which the stock lags by about 0.4–0.6% over 20 days. No bullish candlestick beat costs.
+This matches published work (e.g. Duvinage, Mazza and Petitjean 2013: no candlestick rule beats buy-and-hold after costs
+and data-snooping checks).
+
+**Chart patterns** (`chartpat.py`, breakout-day signals, excess return over the next 60 days, 2011–19 / 2020–26):
+
+| Pattern | 20 days | 60 days | Verdict |
+|---|---|---|---|
+| Tight base (volatility contraction) breakout | +0.85% / +1.00% | +2.4% / +2.2% | works in both periods |
+| 52-week high breakout | +1.0% / +0.6% | +3.7% / +2.1% | works in both periods |
+| Bull flag | +0.5% / -0.1% | +2.2% / +1.5% | 60 days only |
+| Cup and handle | +0.8% / -0.4% | +2.9% / +0.1% | failed out of sample |
+| Ascending triangle | +0.1% / -0.9% | +1.2% / -1.0% | failed out of sample |
+| Double bottom | 0.0% / -0.6% | +0.9% / -0.6% | failed out of sample |
+| Head and shoulders top (bearish) | -1.7% / -0.9% | -2.8% / -2.0% | warning sign works |
+
+**Patterns as a seventh vote** (`vote7.py`): adding tight-base or 52-week-high breakouts, or a head-and-shoulders veto,
+did not improve the consensus rule (out-of-sample Sharpe 1.38–1.48 against 1.49). Momentum and the 52-week-high vote
+already pick the same stocks.
+
+**Active swing trading** (`swing.py`): breakout or pullback entries, stop 2 ATR below entry, position sized so a stop-out
+loses 1% of capital, 3-ATR trailing stop, at most 15 positions, no leverage, 0.2% per side.
+
+| Rule | 2011–19 ann / worst drop | 2020–26 ann / worst drop | Trades a year | Win rate |
+|---|---|---|---|---|
+| Pattern breakouts (tight base, 52w high, flag) | 5.7% / -44% | 19.6% / -22% | 56–70 | 35% |
+| 20-day high | 7.8% / -37% | 14.3% / -15% | 51–68 | 36% |
+| RSI(2) pullback, 10-day exit | 6.9% / -47% | 8.4% / -24% | 165–185 | 48% |
+| Breakouts only in consensus stocks | 1.5% / -29% | 25.4% / -30% | 57 | 35% |
+| 1% price stop (instead of 1% of capital) | -13.8% / -71% | wiped out | 214 | 23% |
+
+Gaps below the stop made the worst single loss 1.4–2.8% of capital despite the 1% risk rule.
+Leverage on the rotation (borrowing at 12% a year): 1.5x gave 36% / -30% out of sample, 2x gave 43% / -41%,
+and only 20–21% a year in 2011–19 with drops of 38–50%. No tested rule reached 50% a year in both periods.
