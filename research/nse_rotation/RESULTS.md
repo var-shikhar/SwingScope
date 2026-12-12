@@ -174,3 +174,15 @@ stock did not help: 2011–19 fell to 15–18% a year and 2020–26 stayed at 27
 gain; the average gain is 0.36% of capital and the average loss 0.25% (reward to risk about 1.5). The worst single
 holding cost 2.35% of capital in a month, and only 0.6% of holdings lost more than 1% of capital. Spreading money over
 30 stocks already caps the loss from any one stock.
+
+## Round 6 (Dec 12): risk-based sizing (`rot4.py`, breadth version)
+
+| Sizing | 2011–19 ann / drop / Sharpe | 2020–26 ann / drop / Sharpe | Worst year |
+|---|---|---|---|
+| Equal weight (1/30 each) | 18.4% / -25% / 1.2 | 28.6% / -18% / 1.5 | -6.8% |
+| Inverse-volatility weight (max 6%) | 16.7% / -23% / 1.3 | 27.5% / -18% / 1.5 | -7.8% |
+| Equal, scaled to 20% portfolio volatility | 17.2% / -24% / 1.2 | 26.9% / -15% / 1.5 | -6.8% |
+| Equal, scaled to 15% portfolio volatility | 15.7% / -20% / 1.3 | 22.1% / -13% / 1.5 | -5.8% |
+
+Sizing by volatility trades return for smaller drops roughly one for one; it does not add edge. It is a risk dial.
+Sector caps were not tested: the free data has no sector labels.
