@@ -37,7 +37,7 @@ def run(kind="breakout combo", risk=0.01, stop_atr=2.0, trail_atr=3.0, maxpos=15
     sig = signals(kind, mom_q) if sig is None else sig
     oo, hh, ll, cc, atr, mom = A["o"], A["h"], A["l"], A["c"], A["atr"], A["mom"]
     eq = 1.0; cash = 1.0; pos = {}  # j -> dict(sh, stop, entry, r0, day, hi)
-    curve = np.zeros(len(DATES)); trades = []
+    curve = np.zeros(len(DATES)); expo = np.zeros(len(DATES)); trades = []
     pending = []
     for i in range(len(DATES)):
         # 1) entries at today's open from yesterday's signals
@@ -83,12 +83,14 @@ def run(kind="breakout combo", risk=0.01, stop_atr=2.0, trail_atr=3.0, maxpos=15
         # 3) mark to market
         eq = cash + sum(p["sh"] * (cc[i, j] if np.isfinite(cc[i, j]) else p["entry"]) for j, p in pos.items())
         curve[i] = eq
+        expo[i] = (eq - cash) / eq if eq > 0 else 0
         # 4) today's signals for tomorrow, strongest momentum first
         if (not regime or NIFTY_ON[i]) and len(pos) < maxpos:
             js = np.flatnonzero(sig[i])
             if len(js): pending = list(js[np.argsort(-np.nan_to_num(mom[i, js]))][: maxpos * 2])
     ser = pd.Series(curve, index=DATES); r = ser.pct_change().fillna(0)
     T = pd.DataFrame(trades, columns=["in", "out", "sym", "R", "pnl_eq", "days"])
+    run.expo = pd.Series(expo, index=DATES)
     return r, T
 
 def summary(r, T, name=""):

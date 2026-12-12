@@ -142,3 +142,19 @@ Most momentum stocks dip 2–5% inside a month before moving on, so tight stops 
   loss about 1.1–1.3% of capital. But only 10–25 trades a year, so 4–8% a year in 2011–19 and 12–19% in 2020–26.
 - With 1% risk and a 5% stop each position is 20% of capital, so only five fit at once. That cap, not the
   entries, limits the return.
+
+## Round 4 (Dec 12): splitting capital between the rotation and tight-stop breakouts (`split_run.py`, `split_yearly.py`)
+
+Breakout book: breakouts (tight base, 52-week high, flag, 20-day high) in stocks in the top half by momentum, taken only
+when a stop just under the 10-day low is within 5%, 1% of capital at risk. About 19 trades a year, 32% winners, median hold 13 days.
+
+| Mix | 2011–19 ann / drop / Sharpe | 2020–26 ann / drop / Sharpe |
+|---|---|---|
+| Rotation alone | 18.3% / -25% / 1.20 | 29.0% / -18% / 1.49 |
+| Breakouts alone | 6.6% / -17% / 0.88 | 13.5% / -22% / 1.40 |
+| 50% / 50% | 12.6% / -18% / 1.31 | 21.5% / -15% / 1.79 |
+| 70% rotation / 30% breakouts | 14.9% / -20% / 1.28 | 24.6% / -16% / 1.67 |
+| Breakouts first, unused money in rotation | 11.1% / -22% / 1.01 | 31.8% / -17% / 1.84 |
+
+The overlay's 2020–26 gain comes almost entirely from 2021 (+238% that year); breakouts lost money in 2019, 2022, 2025
+and 2026. Mixing smooths the ride (higher Sharpe, smaller drops) but lowers the return. Rotation alone keeps the best return.
