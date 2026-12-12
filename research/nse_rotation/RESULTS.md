@@ -118,3 +118,27 @@ loses 1% of capital, 3-ATR trailing stop, at most 15 positions, no leverage, 0.2
 Gaps below the stop made the worst single loss 1.4–2.8% of capital despite the 1% risk rule.
 Leverage on the rotation (borrowing at 12% a year): 1.5x gave 36% / -30% out of sample, 2x gave 43% / -41%,
 and only 20–21% a year in 2011–19 with drops of 38–50%. No tested rule reached 50% a year in both periods.
+
+## Round 3 (Dec 12): stop loss between 2% and 5% below entry
+
+**Rotation with a stop on each stock** (`rotstop.py`; sell to cash when the price falls X% below the month's entry,
+buy back at the next rebalance):
+
+| Stop | Holdings stopped out | 2011–19 ann / drop / Sharpe | 2020–26 ann / drop / Sharpe |
+|---|---|---|---|
+| None | 0% | 18.3% / -25% / 1.20 | 29.1% / -18% / 1.49 |
+| 2% | 80% | -0.1% / -21% / 0.00 | 10.2% / -10% / 1.30 |
+| 3% | 72% | 0.7% / -24% / 0.14 | 13.8% / -10% / 1.43 |
+| 4% | 64% | 3.7% / -24% / 0.50 | 14.7% / -12% / 1.34 |
+| 5% | 56% | 5.4% / -25% / 0.63 | 16.7% / -16% / 1.39 |
+| 5% trailing | 85% | 1.8% / -25% / 0.29 | 13.5% / -13% / 1.53 |
+
+Most momentum stocks dip 2–5% inside a month before moving on, so tight stops sell them too early.
+
+**Swing trades with 2–5% stops** (`run_swing3.py`, `run_swing4.py`, 1% of capital at risk per trade):
+- Fixed 2/3/4/5% stops on all breakouts: 2–4% a year in 2011–19 and 2–14% in 2020–26. Win rate 14–28%.
+- Taking a breakout only when a natural stop just under the 10-day low is within 5% of the entry: average trade
+  +0.6R in 2011–19 and +2 to +3.8R in 2020–26, Sharpe 1.8–1.9 out of sample, worst drop 13–22%, worst single
+  loss about 1.1–1.3% of capital. But only 10–25 trades a year, so 4–8% a year in 2011–19 and 12–19% in 2020–26.
+- With 1% risk and a 5% stop each position is 20% of capital, so only five fit at once. That cap, not the
+  entries, limits the return.

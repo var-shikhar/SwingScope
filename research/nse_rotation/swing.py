@@ -32,7 +32,8 @@ def signals(kind, mom_q=0.7):
     return x
 
 def run(kind="breakout combo", risk=0.01, stop_atr=2.0, trail_atr=3.0, maxpos=15, maxw=0.20, lev=1.0,
-        cost=0.002, target_r=None, max_days=None, regime=True, mom_q=0.7, stop_pct=None, sig=None):
+        cost=0.002, target_r=None, max_days=None, regime=True, mom_q=0.7, stop_pct=None, sig=None,
+        stop_mode=None, floor=0.02, cap=0.05, skip_wide=False, trail_pct=None):
     sig = signals(kind, mom_q) if sig is None else sig
     oo, hh, ll, cc, atr, mom = A["o"], A["h"], A["l"], A["c"], A["atr"], A["mom"]
     eq = 1.0; cash = 1.0; pos = {}  # j -> dict(sh, stop, entry, r0, day, hi)
@@ -44,7 +45,13 @@ def run(kind="breakout combo", risk=0.01, stop_atr=2.0, trail_atr=3.0, maxpos=15
             if j in pos or len(pos) >= maxpos: continue
             px = oo[i, j]
             if not np.isfinite(px) or px <= 0 or not np.isfinite(atr[i - 1, j]): continue
-            stop = px * (1 - stop_pct) if stop_pct else px - stop_atr * atr[i - 1, j]
+            if stop_pct: stop = px * (1 - stop_pct)
+            elif stop_mode in ("atr_capped", "structure"):
+                nat = (px - stop_atr * atr[i - 1, j]) if stop_mode == "atr_capped" else LOW10[i - 1, j] * 0.995
+                d = (px - nat) / px
+                if skip_wide and (d > cap or not np.isfinite(d)): continue
+                d = min(max(d if np.isfinite(d) else cap, floor), cap); stop = px * (1 - d)
+            else: stop = px - stop_atr * atr[i - 1, j]
             rf = (px - stop) / px
             if rf <= 0.005: continue
             w = min(risk / rf, maxw)
@@ -72,6 +79,7 @@ def run(kind="breakout combo", risk=0.01, stop_atr=2.0, trail_atr=3.0, maxpos=15
                 del pos[j]; continue
             p["hi"] = max(p["hi"], cl)
             if trail_atr and np.isfinite(atr[i, j]): p["stop"] = max(p["stop"], p["hi"] - trail_atr * atr[i, j])
+            if trail_pct: p["stop"] = max(p["stop"], p["hi"] * (1 - trail_pct))
         # 3) mark to market
         eq = cash + sum(p["sh"] * (cc[i, j] if np.isfinite(cc[i, j]) else p["entry"]) for j, p in pos.items())
         curve[i] = eq
