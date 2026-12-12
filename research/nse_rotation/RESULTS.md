@@ -370,3 +370,7 @@ Round 18 (tax-cutting): no trimming of winners 23.7%/yr but fall -30%; keep hold
 - Top-1000 breakout book, risk-on only: 12.7 / 35.1, falls -14% / -16%; but 2021 alone was +238% and other years are flat or worse; whole period 19.8x vs 22.3x base, after tax about 18.2% vs 18.9%/yr (approx 20% yearly tax).
 - Pattern breakouts (tight base or 52w high in last 20 days) as the breakout vote, a 7th vote or tie-breaker: 17.2-17.5 / 27.8-28.1.
 No breakout version adds return over the whole period.
+
+## Round 22: cap picks that move together (rot22.py, rot22b.py)
+Groups from 126-day return correlations (after removing the market move, and raw). The base picks are already spread out: the biggest group with correlation above 0.5 is usually 2 stocks (max 5), so caps of 3-8 per group barely change anything (IS/OOS within 0.3 pts).
+Greedy skip of a candidate too correlated with 2 picks already chosen: corr>0.2 18.1/30.2, corr>0.3 18.5/30.8, corr>0.4 18.1/29.3 (base 18.1/28.9); corr>0.3 with 1 pick 17.9/28.6. After tax (corr>0.3, 2 picks): 25.2x, 24.0%/yr (IS 19.5, OOS 30.3) vs 22.6x, 23.1%; worst fall unchanged at -28%. Ahead in 7 years, behind in 6. Gain of about 1 pt a year, not clearly beyond noise; rule unchanged.
