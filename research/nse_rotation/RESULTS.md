@@ -283,3 +283,19 @@ Smoother market switches (rot11b.py):
 | Half Nifty switch + half breadth > 50% | 18.3% | 29.2% | -18% | -6.2% |
 
 Conclusion: stock selection is robust. The exact breadth cut-off of 50% looks partly lucky; a graded switch that does not depend on one number gives about 17% / 25%, which is a more honest expectation.
+
+## Round 12: walk-forward test
+
+Grid of 72 settings: top cut 20/30/40%, universe top 300/500/750, eight market switches (breadth 40-60%, Nifty > 200-day, graded breadth, half Nifty + half breadth). Each year from 2014, the setting with the best record on all earlier years is used for that year only. Cash at 0%, costs 0.2% per side.
+
+| 2014-2026 | A year | Worst drop | Sharpe | Worst year | 2020-26 a year |
+|---|---|---|---|---|---|
+| Walk-forward, choose by Sharpe | 21.6% | -30% | 1.22 | -14.3% | 24.9% |
+| Walk-forward, choose by return | 25.6% | -35% | 1.29 | -17.7% | 27.5% |
+| Fixed rule (30%, top 500, breadth > 50%) | 26.7% | -26% | 1.45 | -6.4% | 28.9% |
+| Average of all 72 settings, no choosing | 21.7% | -23% | 1.31 | -10.8% | 23.8% |
+| Nifty ETF, buy and hold | 13.0% | -36% | 0.92 | -4.3% | 13.3% |
+
+- Choosing settings with hindsight adds about 4-5 points a year. The honest expectation is about 22% a year, roughly 9 points above Nifty.
+- The walk-forward mostly settled on the top-750 universe and a 45% breadth cut-off.
+- Running all settings together (average) gives the smallest drop and needs no choice of setting.
