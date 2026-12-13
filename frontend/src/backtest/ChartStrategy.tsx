@@ -38,7 +38,7 @@ export const defaultChartStrategy = (): ChartStrategy => ({
 // position count don't apply (it runs on the chart's interval, one symbol).
 const CHART_RULE_KEYS = [
   'side', 'entry', 'exit_conditions', 'stop_type', 'stop_value', 'target_type', 'target_value',
-  'trail_type', 'trail_value', 'max_bars', 'sizing', 'size_value', 'cost_pct', 'slippage_pct',
+  'trail_type', 'trail_value', 'max_bars', 'timing', 'sizing', 'size_value', 'cost_pct', 'slippage_pct',
 ] as const
 
 export interface ChartStrategyState {

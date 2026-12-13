@@ -10,7 +10,7 @@ from collections.abc import Callable
 import numpy as np
 import pandas as pd
 
-from app.analysis import candlestick, chart_patterns
+from app.analysis import candlestick, chart_patterns, ytc
 from app.analysis.indicators import ema, rsi
 from app.analysis.studies import sma
 
@@ -162,6 +162,39 @@ def day_change(df, p):
     return _cmp(chg, p.get("op", ">"), float(p.get("value", 3))) & chg.notna()
 
 
+def close_vs_open(df, p):
+    """Bar closed above (or below) its own open: an up (down) day on daily bars."""
+    up = df["close"] > df["open"]
+    return up if p.get("op", "above") == "above" else df["close"] < df["open"]
+
+
+def close_location(df, p):
+    """Where the close sits in the bar's range, 0 = low, 100 = high (IBS x 100)."""
+    rng = df["high"] - df["low"]
+    loc = ((df["close"] - df["low"]) / rng.where(rng > 0)) * 100
+    return _cmp(loc, p.get("op", ">"), float(p.get("value", 70))) & loc.notna()
+
+
+def ytc_pb(df, p):
+    return ytc.setup_signal(df, p, "pb")
+
+
+def ytc_bpb(df, p):
+    return ytc.setup_signal(df, p, "bpb")
+
+
+def ytc_tst(df, p):
+    return ytc.setup_signal(df, p, "tst")
+
+
+def ytc_bof(df, p):
+    return ytc.setup_signal(df, p, "bof")
+
+
+def ytc_trend(df, p):
+    return ytc.trend_signal(df, p)
+
+
 SIGNALS: dict[str, Callable[[pd.DataFrame, dict], pd.Series]] = {
     "consolidation": consolidation,
     "breakout": breakout,
@@ -178,6 +211,13 @@ SIGNALS: dict[str, Callable[[pd.DataFrame, dict], pd.Series]] = {
     "trend_template": trend_template,
     "ma_pullback": ma_pullback,
     "day_change": day_change,
+    "close_vs_open": close_vs_open,
+    "close_location": close_location,
+    "ytc_pb": ytc_pb,
+    "ytc_bpb": ytc_bpb,
+    "ytc_tst": ytc_tst,
+    "ytc_bof": ytc_bof,
+    "ytc_trend": ytc_trend,
 }
 
 # Scanner conditions that can't be evaluated without hindsight.

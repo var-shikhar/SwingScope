@@ -83,6 +83,23 @@ def test_rule_and_time_exits_fill_next_open():
     assert t.reason == "time" and t.bars == 2 and t.exit_price == df["open"][3]
 
 
+def test_overnight_buys_the_close_and_sells_the_next_open():
+    df = bars([(100, 101, 99, 100), (102, 105, 101, 104), (106, 108, 103, 107), (107, 110, 106, 109)])
+    rules = no_costs(stop_type="none", target_type="none", timing="overnight")
+    trades = engine.run({"A": symbol(df, entry_at=[1, 2])}, rules, *window(df))["trades"]
+    assert [(t.entry_price, t.exit_price, t.reason) for t in trades] == [(104, 106, "overnight"), (107, 107, "overnight")]
+    assert trades[0].entry_time == df["time"][1] and trades[0].exit_time == df["time"][2]
+
+
+def test_overnight_stop_counts_the_signal_bar_and_respects_slots():
+    df = bars([(100, 101, 99, 100), (100, 103, 98, 102), (103, 104, 102, 103)])
+    rules = no_costs(stop_type="swing", stop_value=1, target_type="none", timing="overnight", max_positions=1)
+    out = engine.run({"A": symbol(df, [1], liquidity=2), "B": symbol(df, [1])}, rules, *window(df))
+    (t,) = out["trades"]  # one slot: the more liquid symbol only
+    assert t.symbol == "A" and t.entry_price == 102 and t.exit_price == 103
+    assert t.r == pytest.approx((103 - 102) / (102 - 98))  # stop under the signal bar's own low
+
+
 def test_trailing_stop_ratchets():
     rows = [(100, 100, 100, 100), (100, 101, 99, 100), (110, 120, 109, 119), (118, 119, 107, 108)]
     df = bars(rows)
@@ -137,6 +154,13 @@ def test_signals_have_no_lookahead():
         "trend_template": {},
         "ma_pullback": {"length": 20, "trend": 100},
         "day_change": {"op": ">", "value": 1},
+        "close_vs_open": {"op": "above"},
+        "close_location": {"op": ">", "value": 70},
+        "ytc_pb": {"direction": "long"},
+        "ytc_bpb": {"direction": "short"},
+        "ytc_tst": {"direction": "long", "trend": "any"},
+        "ytc_bof": {"direction": "short"},
+        "ytc_trend": {"direction": "up"},
     }
     assert set(params) == set(signals.SIGNALS)
     for name, p in params.items():

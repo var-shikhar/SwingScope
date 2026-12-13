@@ -12,13 +12,15 @@ export interface BacktestRequest {
   side: 'long' | 'short'
   entry: ScanCondition[]
   exit_conditions: ScanCondition[]
-  stop_type: 'none' | 'pct' | 'atr'
+  stop_type: 'none' | 'pct' | 'atr' | 'swing'
   stop_value: number
   target_type: 'none' | 'pct' | 'r'
   target_value: number
   trail_type: 'none' | 'pct' | 'atr'
   trail_value: number
   max_bars: number | null
+  /** next_open (default): enter at the next bar's open. overnight: buy at the signal bar's close, sell at the next open. */
+  timing?: 'next_open' | 'overnight'
   sizing: 'fixed' | 'pct_equity' | 'risk'
   size_value: number
   capital: number
@@ -115,6 +117,7 @@ export type StrategyRules = Pick<
   | 'trail_type'
   | 'trail_value'
   | 'max_bars'
+  | 'timing'
   | 'sizing'
   | 'size_value'
   | 'cost_pct'
@@ -161,5 +164,5 @@ export const toneClass = (v: number | null | undefined) => {
 // symbols or dates it's tested on (an agent can later create or tune these).
 export const RULE_KEYS = [
   'tf', 'side', 'entry', 'exit_conditions', 'stop_type', 'stop_value', 'target_type', 'target_value',
-  'trail_type', 'trail_value', 'max_bars', 'sizing', 'size_value', 'max_positions', 'cost_pct', 'slippage_pct',
+  'trail_type', 'trail_value', 'max_bars', 'timing', 'sizing', 'size_value', 'max_positions', 'cost_pct', 'slippage_pct',
 ] as const
